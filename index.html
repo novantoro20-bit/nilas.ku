@@ -1,0 +1,2583 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NILAS.ku — Jasa Fotografi Wisuda Profesional</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- EmailJS SDK untuk Pengiriman Email Nyata Tanpa Backend -->
+  <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+          },
+          colors: {
+            ivory: '#FAF8F5',
+            charcoal: '#1E293B',
+            navy: '#0F172A',
+            gold: '#C69C6D',
+            'gold-dark': '#A67C4E',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #1E293B;
+    }
+    .font-serif-title {
+      font-family: 'Playfair Display', serif;
+    }
+    .watermark-overlay {
+      background-image: repeating-linear-gradient(
+        -30deg,
+        rgba(255, 255, 255, 0.18),
+        rgba(255, 255, 255, 0.18) 1px,
+        transparent 1px,
+        transparent 48px
+      );
+    }
+
+    /* Animasi Splash Screen Logo NILAS.ku */
+    @keyframes splashLogoEntrance {
+      0% {
+        opacity: 0;
+        transform: scale(0.86) translateY(14px);
+        filter: blur(6px);
+      }
+      60% {
+        opacity: 1;
+        transform: scale(1.02) translateY(0);
+        filter: blur(0);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+    @keyframes splashProgressFill {
+      0% { width: 0%; }
+      100% { width: 100%; }
+    }
+    .animate-splash-logo {
+      animation: splashLogoEntrance 1.1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .animate-splash-bar {
+      animation: splashProgressFill 1.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    .splash-fade-out {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-gold/30 selection:text-navy">
+
+  <!-- ========================================================= -->
+  <!-- SPLASH SCREEN PEMBUKA DENGAN LOGO RESMI NILAS.ku          -->
+  <!-- ========================================================= -->
+  <div id="nilaskuSplashScreen" class="fixed inset-0 z-[100] bg-navy flex flex-col items-center justify-center p-6 text-center">
+    <div class="animate-splash-logo flex flex-col items-center">
+      <!-- Logo Utama (Mengambil dari images/nilas-putih.png, dengan fallback vektor presisi) -->
+      <div class="w-56 sm:w-64 mb-4 flex items-center justify-center">
+        <img
+          src="images/nilas-putih.png"
+          alt="Logo NILAS.ku Graduation"
+          onerror="this.style.display='none'; document.getElementById('fallbackNilasLogo').classList.remove('hidden');"
+          class="w-full h-auto object-contain drop-shadow-[0_10px_25px_rgba(198,156,109,0.25)]"
+        />
+        <!-- Fallback SVG Logo NilasKu Graduation persis seperti desain -->
+        <div id="fallbackNilasLogo" class="hidden flex flex-col items-center">
+          <svg viewBox="0 0 360 220" class="w-56 sm:w-64 h-auto" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <!-- Huruf N Serif -->
+            <path d="M42 175V35H62L142 145V95H152V178H136L54 64V175H42Z" fill="#FFFFFF"/>
+            <rect x="34" y="33" width="28" height="4" fill="#FFFFFF"/>
+            <rect x="34" y="174" width="24" height="4" fill="#FFFFFF"/>
+            <!-- Ikon Daun di atas batang kanan N -->
+            <path d="M148 92C125 68 128 36 154 14C166 42 165 68 148 92Z" fill="#FFFFFF"/>
+            <path d="M145 94C147 68 151 44 154 20" stroke="#0F172A" stroke-width="2.5" stroke-linecap="round"/>
+            <!-- Teks lasKu -->
+            <text x="162" y="156" fill="#FFFFFF" font-family="'Plus Jakarta Sans', sans-serif" font-size="44" font-weight="500" letter-spacing="-0.5">lasKu</text>
+            <!-- Teks graduation -->
+            <text x="166" y="182" fill="#E2E8F0" font-family="'Playfair Display', serif" font-style="italic" font-size="22" letter-spacing="0.5">graduation</text>
+          </svg>
+        </div>
+      </div>
+
+      <p class="text-[11px] sm:text-xs tracking-[0.28em] uppercase text-gold font-semibold mt-1">
+        Capturing Your Proud Graduation Moment
+      </p>
+
+      <!-- Progress Bar Halus -->
+      <div class="w-44 sm:w-52 h-1 bg-slate-800 rounded-full overflow-hidden mt-6">
+        <div class="h-full bg-gradient-to-r from-gold-dark via-gold to-amber-200 animate-splash-bar rounded-full"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <header class="sticky top-0 z-40 bg-ivory/90 backdrop-blur-md border-b border-stone-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2">
+      <!-- Brand Logo -->
+      <button onclick="switchTab('home')" class="flex items-center gap-2.5 text-left group">
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-charcoal text-gold flex items-center justify-center shadow-sm group-hover:scale-105 transition">
+          <i class="fa-solid fa-camera-retro text-base sm:text-lg"></i>
+        </div>
+        <div>
+          <span class="font-serif-title text-xl sm:text-2xl font-bold tracking-tight text-charcoal block leading-none">
+            NILAS<span class="text-gold">.ku</span>
+          </span>
+          <span class="text-[10px] sm:text-xs text-slate-500 font-medium tracking-wider uppercase">Graduation Studio</span>
+        </div>
+      </button>
+
+      <!-- Desktop Navigation Tabs -->
+      <nav class="hidden md:flex items-center bg-stone-200/70 p-1.5 rounded-2xl gap-1">
+        <button onclick="switchTab('home')" id="nav-home" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition bg-white text-charcoal shadow-sm">
+          Beranda & Portofolio
+        </button>
+        <button onclick="switchTab('booking')" id="nav-booking" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-charcoal transition">
+          Paket & Booking
+        </button>
+        <button onclick="switchTab('portal')" id="nav-portal" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-charcoal transition flex items-center gap-1.5">
+          <span>Portal Klien</span>
+          <span class="px-1.5 py-0.5 text-[10px] rounded-full bg-gold/20 text-gold-dark font-bold">Pilih Foto</span>
+        </button>
+        <button onclick="switchTab('admin')" id="nav-admin" class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-charcoal transition flex items-center gap-1.5">
+          <i id="navAdminLockIcon" class="fa-solid fa-lock text-xs text-slate-400"></i>
+          <span>Admin</span>
+        </button>
+      </nav>
+
+      <!-- Right Action: Bell Notif Admin (Hanya muncul saat Admin Login) & CTA -->
+      <div class="flex items-center gap-2 sm:gap-3 relative">
+        <!-- Lonceng Notifikasi Admin (Tersembunyi untuk Klien Umum) -->
+        <div id="adminBellWrapper" class="relative hidden">
+          <button onclick="toggleNotifDrawer()" id="bellBtn" title="Notifikasi Masuk Admin (WA & Email)" class="relative w-10 h-10 rounded-2xl bg-white border border-stone-200 hover:border-gold flex items-center justify-center text-charcoal transition shadow-sm">
+            <i class="fa-solid fa-bell text-base"></i>
+            <span id="notifBadgeCount" class="absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-rose-600 text-white text-[10px] font-extrabold flex items-center justify-center shadow">
+              2
+            </span>
+          </button>
+
+          <!-- Dropdown Drawer Notifikasi Admin -->
+          <div id="notifDrawer" class="hidden absolute right-0 mt-2.5 w-80 sm:w-96 bg-white rounded-3xl shadow-2xl border border-stone-200 overflow-hidden z-50">
+            <div class="px-4 py-3.5 bg-charcoal text-white flex items-center justify-between">
+              <div>
+                <h4 class="font-bold text-sm flex items-center gap-1.5">
+                  <i class="fa-solid fa-tower-broadcast text-gold"></i>
+                  <span>Notifikasi Admin NILAS.ku</span>
+                </h4>
+                <p class="text-[11px] text-slate-300">Auto-alert ke WhatsApp & Email Anda</p>
+              </div>
+              <button onclick="markAllNotifRead()" class="text-[11px] text-gold hover:underline font-semibold">Tandai dibaca</button>
+            </div>
+            <div id="notifDrawerList" class="max-h-80 overflow-y-auto divide-y divide-stone-100">
+              <!-- Diisi via JS -->
+            </div>
+            <div class="p-3 bg-ivory border-t border-stone-200 flex items-center justify-between gap-2">
+              <button onclick="openAdminNotifLogs()" class="w-full py-2 rounded-xl bg-charcoal hover:bg-navy text-white text-xs font-bold transition">
+                Lihat Detail Pesan WA & Email
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <button onclick="switchTab('booking')" class="px-4 py-2.5 rounded-2xl bg-charcoal hover:bg-navy text-white text-xs sm:text-sm font-semibold shadow-sm transition flex items-center gap-2">
+          <i class="fa-regular fa-calendar-check text-gold"></i>
+          <span>Booking Jadwal</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Bottom-Style Subnav -->
+    <div class="md:hidden flex items-center justify-around border-t border-stone-200/70 bg-white px-2 py-1.5 overflow-x-auto">
+      <button onclick="switchTab('home')" id="mnav-home" class="mnav-btn px-3 py-1.5 rounded-xl text-xs font-bold text-charcoal bg-stone-100">Beranda</button>
+      <button onclick="switchTab('booking')" id="mnav-booking" class="mnav-btn px-3 py-1.5 rounded-xl text-xs font-medium text-slate-500">Booking</button>
+      <button onclick="switchTab('portal')" id="mnav-portal" class="mnav-btn px-3 py-1.5 rounded-xl text-xs font-medium text-slate-500">Portal Klien</button>
+      <button onclick="switchTab('admin')" id="mnav-admin" class="mnav-btn px-3 py-1.5 rounded-xl text-xs font-medium text-slate-500">Admin</button>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT AREA -->
+  <main class="flex-grow">
+
+    <!-- ========================================================= -->
+    <!-- TAB 1: BERANDA & PORTOFOLIO                               -->
+    <!-- ========================================================= -->
+    <section id="tab-home" class="tab-section">
+      <!-- Hero Section -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-14 sm:pt-14 sm:pb-20">
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div class="lg:col-span-6 space-y-6">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold/15 border border-gold/30 text-gold-dark text-xs font-bold">
+              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span>Slot Wisuda Periode 2026 Telah Dibuka</span>
+            </div>
+
+            <h1 class="font-serif-title text-3xl sm:text-5xl lg:text-[52px] font-bold text-charcoal leading-[1.15]">
+              Abadikan Momen Kelulusan Terbaikmu Tanpa Drama.
+            </h1>
+
+            <p class="text-slate-600 text-base sm:text-lg leading-relaxed max-w-xl">
+              Cek ketersediaan jadwal fotografer secara <i>real-time</i>, kunci slot dengan DP otomatis, dan pilih foto favoritmu langsung dari HP tanpa ribet mencari di Google Drive.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-1">
+              <button onclick="switchTab('booking')" class="px-6 py-3.5 rounded-2xl bg-charcoal hover:bg-navy text-white font-semibold text-sm sm:text-base shadow-md transition flex items-center gap-2.5">
+                <span>Cek Jadwal & Paket</span>
+                <i class="fa-solid fa-arrow-right text-gold"></i>
+              </button>
+              <button onclick="switchTab('portal')" class="px-6 py-3.5 rounded-2xl bg-white hover:bg-stone-100 text-charcoal border border-stone-300 font-semibold text-sm sm:text-base transition flex items-center gap-2">
+                <i class="fa-regular fa-images text-gold-dark"></i>
+                <span>Demo Pilih Foto Klien</span>
+              </button>
+            </div>
+
+            <!-- Keunggulan Singkat -->
+            <div class="grid grid-cols-3 gap-4 pt-4 border-t border-stone-200/80">
+              <div>
+                <p class="font-serif-title text-xl sm:text-2xl font-bold text-charcoal">Real-Time</p>
+                <p class="text-xs text-slate-500">Anti bentrok jadwal</p>
+              </div>
+              <div>
+                <p class="font-serif-title text-xl sm:text-2xl font-bold text-charcoal">1-Klik</p>
+                <p class="text-xs text-slate-500">Seleksi foto di HP</p>
+              </div>
+              <div>
+                <p class="font-serif-title text-xl sm:text-2xl font-bold text-charcoal">48 Jam</p>
+                <p class="text-xs text-slate-500">Hasil edit siap unduh</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Hero Showcase Image -->
+          <div class="lg:col-span-6">
+            <div class="relative rounded-3xl overflow-hidden shadow-xl border-4 border-white aspect-[4/3] bg-stone-200">
+              <img
+                src="images/hero.jpg"
+                onerror="this.src='https://placehold.co/900x675/1E293B/C69C6D?text=NILAS.ku+Graduation+Moment'"
+                alt="Momen Wisuda NILAS.ku"
+                class="w-full h-full object-cover"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-navy/70 via-transparent to-transparent"></div>
+              <div class="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 bg-white/95 backdrop-blur-md p-4 rounded-2xl flex items-center justify-between shadow-lg">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-bold">
+                    <i class="fa-solid fa-check-double"></i>
+                  </div>
+                  <div>
+                    <p class="text-xs font-bold text-charcoal">Alur Modern NILAS.ku</p>
+                    <p class="text-[11px] text-slate-500">Booking Instan &bull; Galeri Privat &bull; High-Res Cloud</p>
+                  </div>
+                </div>
+                <span class="hidden sm:inline-block px-3 py-1 rounded-xl bg-gold/20 text-gold-dark text-xs font-bold">Single Studio</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Portofolio Filter & Gallery -->
+      <div class="bg-white py-14 border-t border-stone-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+              <span class="text-xs font-bold tracking-widest uppercase text-gold-dark">Galeri Karya</span>
+              <h2 class="font-serif-title text-2xl sm:text-4xl font-bold text-charcoal mt-1">Portofolio Wisuda NILAS.ku</h2>
+              <p class="text-xs sm:text-sm text-slate-500 mt-1">Klik salah satu foto untuk melihat lebih banyak contoh hasil foto pada kategori tersebut.</p>
+            </div>
+
+            <!-- Filter Pills -->
+            <div class="flex flex-wrap gap-2">
+              <button onclick="filterPortfolio('all')" class="pf-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-charcoal text-white transition" data-filter="all">Semua</button>
+              <button onclick="filterPortfolio('personal')" class="pf-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-stone-100 text-slate-600 hover:bg-stone-200 transition" data-filter="personal">Personal</button>
+              <button onclick="filterPortfolio('couple')" class="pf-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-stone-100 text-slate-600 hover:bg-stone-200 transition" data-filter="couple">Couple / Bestie</button>
+              <button onclick="filterPortfolio('family')" class="pf-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-stone-100 text-slate-600 hover:bg-stone-200 transition" data-filter="family">Keluarga & Grup</button>
+            </div>
+          </div>
+
+          <div id="portfolioGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Diisi dinamis oleh JS -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: KATALOG PAKET & BOOKING REAL-TIME                  -->
+    <!-- ========================================================= -->
+    <section id="tab-booking" class="tab-section hidden py-8 sm:py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-8">
+          <span class="text-xs font-bold tracking-widest uppercase text-gold-dark">Pemesanan Online</span>
+          <h2 class="font-serif-title text-2xl sm:text-4xl font-bold text-charcoal mt-1">Pilih Paket & Kunci Jadwal Sesi</h2>
+          <p class="text-sm sm:text-base text-slate-600 mt-1">Harga transparan tanpa biaya tersembunyi. Slot langsung terkunci setelah pembayaran DP terkonfirmasi.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <!-- Kolom Kiri: Pilihan Paket, Add-ons & Kalender -->
+          <div class="lg:col-span-7 space-y-8">
+            <!-- Step 1: Pilih Paket -->
+            <div class="bg-white p-5 sm:p-7 rounded-3xl border border-stone-200/80 shadow-sm">
+              <h3 class="font-bold text-lg text-charcoal mb-4 flex items-center gap-2">
+                <span class="w-7 h-7 rounded-full bg-charcoal text-white text-xs flex items-center justify-center">1</span>
+                <span>Pilih Paket Foto Wisuda</span>
+              </h3>
+              <div id="packageList" class="grid sm:grid-cols-3 gap-4">
+                <!-- Diisi via JS -->
+              </div>
+            </div>
+
+            <!-- Step 2: Add-ons -->
+            <div class="bg-white p-5 sm:p-7 rounded-3xl border border-stone-200/80 shadow-sm">
+              <h3 class="font-bold text-lg text-charcoal mb-4 flex items-center gap-2">
+                <span class="w-7 h-7 rounded-full bg-charcoal text-white text-xs flex items-center justify-center">2</span>
+                <span>Tambahan Layanan (Opsional)</span>
+              </h3>
+              <div id="addonList" class="grid sm:grid-cols-2 gap-3">
+                <!-- Diisi via JS -->
+              </div>
+            </div>
+
+            <!-- Step 3: Tanggal & Slot Jam Real-time -->
+            <div class="bg-white p-5 sm:p-7 rounded-3xl border border-stone-200/80 shadow-sm">
+              <h3 class="font-bold text-lg text-charcoal mb-4 flex items-center gap-2">
+                <span class="w-7 h-7 rounded-full bg-charcoal text-white text-xs flex items-center justify-center">3</span>
+                <span>Cek Jadwal & Lokasi Kampus</span>
+              </h3>
+
+              <div class="grid sm:grid-cols-2 gap-4 mb-5">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5">Tanggal Wisuda</label>
+                  <input type="date" id="bookingDate" onchange="renderTimeSlots()" class="w-full px-4 py-3 rounded-2xl border border-stone-300 text-sm font-medium focus:outline-none focus:border-gold" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5">Lokasi Kampus / Spot Foto</label>
+                  <input type="text" id="bookingLocation" placeholder="Contoh: Gedung Serba Guna Unila" value="Kampus Universitas Lampung (Unila)" class="w-full px-4 py-3 rounded-2xl border border-stone-300 text-sm font-medium focus:outline-none focus:border-gold" />
+                </div>
+              </div>
+
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <label class="text-xs font-bold text-slate-700">Pilih Sesi Jam Tersedia (Live Status)</label>
+                  <span class="text-[11px] text-slate-500 flex items-center gap-3">
+                    <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></i> Tersedia</span>
+                    <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded-full bg-stone-300 inline-block"></i> Penuh</span>
+                  </span>
+                </div>
+                <div id="timeSlotGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <!-- Diisi via JS -->
+                </div>
+              </div>
+            </div>
+
+            <!-- Step 4: Data Pemesan -->
+            <div class="bg-white p-5 sm:p-7 rounded-3xl border border-stone-200/80 shadow-sm">
+              <h3 class="font-bold text-lg text-charcoal mb-4 flex items-center gap-2">
+                <span class="w-7 h-7 rounded-full bg-charcoal text-white text-xs flex items-center justify-center">4</span>
+                <span>Data Wisudawan</span>
+              </h3>
+              <div class="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5">Nama Lengkap & Gelar</label>
+                  <input type="text" id="clientName" placeholder="Contoh: Aulia Putri, S.Kom." class="w-full px-4 py-3 rounded-2xl border border-stone-300 text-sm focus:outline-none focus:border-gold" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5">Nomor WhatsApp Aktif</label>
+                  <input type="tel" id="clientPhone" placeholder="Contoh: 081234567890" class="w-full px-4 py-3 rounded-2xl border border-stone-300 text-sm focus:outline-none focus:border-gold" />
+                </div>
+                <div class="sm:col-span-2">
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5">Catatan Khusus (Fakultas / Request Gaya Foto)</label>
+                  <input type="text" id="clientNotes" placeholder="Contoh: Fakultas Teknik, ingin foto bersama orang tua & 2 sahabat" class="w-full px-4 py-3 rounded-2xl border border-stone-300 text-sm focus:outline-none focus:border-gold" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kolom Kanan: Ringkasan Pesanan & Simulasi DP -->
+          <div class="lg:col-span-5 lg:sticky lg:top-24">
+            <div class="bg-charcoal text-white p-6 sm:p-8 rounded-3xl shadow-xl space-y-6">
+              <div class="flex items-center justify-between border-b border-slate-700 pb-4">
+                <div>
+                  <span class="text-xs uppercase tracking-wider text-gold font-bold">Ringkasan Booking</span>
+                  <h3 class="font-serif-title text-2xl font-bold mt-0.5">NILAS.ku Checkout</h3>
+                </div>
+                <i class="fa-solid fa-shield-halved text-2xl text-gold"></i>
+              </div>
+
+              <div class="space-y-3 text-sm">
+                <div class="flex justify-between">
+                  <span class="text-slate-400">Paket Dipilih</span>
+                  <span id="summaryPkgName" class="font-bold text-right">Personal Graduation</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-slate-400">Tanggal & Sesi</span>
+                  <span id="summarySchedule" class="font-semibold text-right text-gold">Pilih sesi jam</span>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-slate-400">Tambahan (Add-ons)</span>
+                  <span id="summaryAddons" class="font-medium text-right text-slate-200">Tidak ada</span>
+                </div>
+              </div>
+
+              <div class="border-t border-slate-700 pt-4 space-y-2">
+                <div class="flex justify-between text-sm text-slate-300">
+                  <span>Total Biaya Paket</span>
+                  <span id="summaryTotal" class="font-bold">Rp 350.000</span>
+                </div>
+                <div class="flex justify-between items-center bg-slate-800/90 p-3.5 rounded-2xl border border-slate-700">
+                  <div>
+                    <span class="text-xs text-gold font-bold block">Uang Muka / DP (50%)</span>
+                    <span class="text-[11px] text-slate-400">Pelunasan H-1 atau setelah sesi</span>
+                  </div>
+                  <span id="summaryDp" class="text-xl font-extrabold text-white">Rp 175.000</span>
+                </div>
+              </div>
+
+              <!-- Metode Pembayaran Otomatis -->
+              <div>
+                <label class="block text-xs font-bold text-slate-300 mb-2">Metode Pembayaran Otomatis</label>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <button type="button" onclick="selectPaymentMethod('QRIS Instan')" id="pay-qris" class="pay-method-btn p-3 rounded-2xl border-2 border-gold bg-gold/15 text-left transition">
+                    <span class="text-xs font-bold block text-white">QRIS Instan</span>
+                    <span class="text-[10px] text-slate-300">Verifikasi otomatis</span>
+                  </button>
+                  <button type="button" onclick="selectPaymentMethod('Virtual Account BCA/Mandiri')" id="pay-va" class="pay-method-btn p-3 rounded-2xl border border-slate-600 bg-slate-800/50 text-left transition">
+                    <span class="text-xs font-bold block text-white">Virtual Account</span>
+                    <span class="text-[10px] text-slate-400">BCA / Mandiri / BNI</span>
+                  </button>
+                </div>
+              </div>
+
+              <button onclick="processBookingCheckout()" class="w-full py-4 rounded-2xl bg-gold hover:bg-gold-dark text-navy font-extrabold text-sm sm:text-base shadow-lg transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-lock"></i>
+                <span>Bayar DP & Kunci Jadwal Sekarang</span>
+              </button>
+
+              <p class="text-[11px] text-center text-slate-400">
+                <i class="fa-brands fa-whatsapp text-emerald-400 mr-1"></i>
+                Notifikasi otomatis langsung masuk ke WhatsApp & Email Admin NILAS.ku begitu pembayaran berhasil.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: PORTAL KLIEN (TRACKER, SMART SELECTION & DOWNLOAD) -->
+    <!-- ========================================================= -->
+    <section id="tab-portal" class="tab-section hidden py-8 sm:py-12">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <!-- Header Portal & Switcher Pesanan -->
+        <div class="bg-white p-6 sm:p-8 rounded-3xl border border-stone-200/80 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div>
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold mb-2">
+              <i class="fa-solid fa-circle-check"></i>
+              <span>Portal Klien Terverifikasi</span>
+            </div>
+            <h2 id="portalClientTitle" class="font-serif-title text-2xl sm:text-3xl font-bold text-charcoal">
+              Halo, Nadya Shafira, S.E.
+            </h2>
+            <p id="portalBookingMeta" class="text-sm text-slate-600 mt-1">
+              Kode Booking: <span class="font-bold text-charcoal">NLS-2026-104</span> &bull; Paket Couple / Bestie (Jatah Edit: <span id="maxSelectQuota" class="font-bold text-gold-dark">15</span> Foto)
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-3">
+            <select id="portalOrderSelector" onchange="switchPortalOrder(this.value)" class="px-4 py-2.5 rounded-2xl border border-stone-300 bg-ivory text-xs sm:text-sm font-semibold text-charcoal focus:outline-none">
+              <!-- Diisi via JS -->
+            </select>
+          </div>
+        </div>
+
+        <!-- 1. Real-Time Order Tracker -->
+        <div class="bg-white p-6 sm:p-8 rounded-3xl border border-stone-200/80 shadow-sm">
+          <div class="flex items-center justify-between mb-6">
+            <h3 class="font-bold text-lg text-charcoal">Status Pengerjaan Foto (Real-Time Tracker)</h3>
+            <span id="trackerStatusBadge" class="px-3 py-1 rounded-xl bg-amber-100 text-amber-800 text-xs font-bold">Menunggu Seleksi Klien</span>
+          </div>
+
+          <div id="orderTrackerSteps" class="grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-4">
+            <!-- Diisi via JS -->
+          </div>
+        </div>
+
+        <!-- 2. Smart Photo Selection (Pengganti Google Drive) -->
+        <div class="bg-white p-6 sm:p-8 rounded-3xl border border-stone-200/80 shadow-sm">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-stone-200">
+            <div>
+              <h3 class="font-bold text-xl text-charcoal flex items-center gap-2">
+                <i class="fa-solid fa-heart text-rose-500"></i>
+                <span>Galeri Seleksi Foto (Client Proofing)</span>
+              </h3>
+              <p class="text-xs sm:text-sm text-slate-600 mt-1">
+                Klik ikon hati pada foto yang ingin di-edit oleh tim editor NILAS.ku. Preview ringan & cepat diakses dari HP.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 bg-ivory p-3 rounded-2xl border border-stone-200">
+              <div class="text-xs sm:text-sm">
+                <span class="text-slate-500">Terpilih:</span>
+                <span id="selectedPhotoCount" class="font-extrabold text-charcoal text-base ml-1">0</span>
+                <span class="text-slate-500">/ <span id="quotaDisplay">15</span> Foto</span>
+              </div>
+              <button onclick="submitSelectedPhotos()" id="btnSubmitSelection" class="px-5 py-2.5 rounded-xl bg-charcoal hover:bg-navy text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-2">
+                <i class="fa-solid fa-paper-plane text-gold"></i>
+                <span>Kirim Pilihan ke Editor</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Grid Galeri Proofing -->
+          <div id="proofingGalleryGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 mt-6">
+            <!-- Diisi via JS -->
+          </div>
+        </div>
+
+        <!-- 3. High-Res Cloud Delivery -->
+        <div class="bg-gradient-to-r from-charcoal to-navy text-white p-6 sm:p-8 rounded-3xl shadow-lg flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <span class="px-3 py-1 rounded-full bg-gold/20 text-gold text-xs font-bold">High-Res Cloud Delivery</span>
+            <h3 class="font-serif-title text-2xl font-bold">Unduh Hasil Akhir Resolusi Penuh</h3>
+            <p class="text-xs sm:text-sm text-slate-300">
+              File hasil editing (tone warna khas NILAS.ku + retouch wajah natural) dan seluruh file mentah tersimpan aman tanpa kompresi pecah.
+            </p>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
+            <button type="button" onclick="downloadPortalPhotos('edited')" class="px-5 py-3.5 rounded-2xl bg-gold hover:bg-gold-dark text-navy font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-cloud-arrow-down"></i>
+              <span>Unduh Foto Edited</span>
+            </button>
+            <button type="button" onclick="downloadPortalPhotos('all')" class="px-5 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+              <i class="fa-regular fa-folder-open"></i>
+              <span>Unduh Semua Galeri</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- TAB 4: PANEL ADMIN INTERNAL + NOTIFIKASI WA & EMAIL       -->
+    <!-- ========================================================= -->
+    <section id="tab-admin" class="tab-section hidden py-8 sm:py-12">
+      <!-- GERBANG KEAMANAN / LOGIN PIN ADMIN -->
+      <div id="adminAuthGate" class="max-w-md mx-auto px-4 py-8">
+        <div class="bg-white p-7 sm:p-9 rounded-3xl border border-stone-200 shadow-xl text-center space-y-5">
+          <div class="w-16 h-16 rounded-2xl bg-charcoal text-gold flex items-center justify-center text-2xl mx-auto shadow-md">
+            <i class="fa-solid fa-shield-halved"></i>
+          </div>
+          <div>
+            <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-[11px] font-bold uppercase tracking-wider">Area Terbatas Studio</span>
+            <h2 class="font-serif-title text-2xl font-bold text-charcoal mt-2">Akses Khusus Admin NILAS.ku</h2>
+            <p class="text-xs sm:text-sm text-slate-500 mt-1">
+              Halaman ini dilindungi privasi untuk mengelola pesanan, API WhatsApp, dan Email studio.
+            </p>
+          </div>
+
+          <form onsubmit="verifyAdminPin(event)" class="space-y-4 text-left">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1.5">Masukkan PIN Keamanan Admin</label>
+              <input
+                type="password"
+                id="adminPinInput"
+                maxlength="12"
+                placeholder="••••"
+                class="w-full px-4 py-3.5 rounded-2xl border border-stone-300 text-center text-lg font-extrabold tracking-[0.4em] focus:outline-none focus:border-gold"
+                required
+              />
+              <p class="text-[11px] text-slate-400 mt-1.5 text-center">
+                PIN Default Simulasi: <b class="text-slate-600">2026</b> (Dapat diganti setelah masuk)
+              </p>
+            </div>
+            <button type="submit" class="w-full py-3.5 rounded-2xl bg-charcoal hover:bg-navy text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-unlock-keyhole text-gold"></i>
+              <span>Buka Dashboard Admin</span>
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- KONTEN DASHBOARD ADMIN (TERSEMBUNYI SEBELUM LOGIN PIN) -->
+      <div id="adminProtectedContent" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold tracking-widest uppercase text-gold-dark">Dashboard Operasional Single-Vendor</span>
+            <h2 class="font-serif-title text-2xl sm:text-3xl font-bold text-charcoal mt-1">Panel Admin NILAS.ku</h2>
+            <p class="text-sm text-slate-600">Pantau pesanan masuk, ubah progres editing, dan kelola notifikasi otomatis WhatsApp & Email.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 self-start">
+            <button type="button" onclick="triggerTestNotification(this)" class="px-4 py-2.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-2">
+             <i class="fa-solid fa-paper-plane"></i>
+             <span>Test Notif WA & Email</span>
+            </button>
+            <button onclick="lockAdminSession()" class="px-4 py-2.5 rounded-2xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs sm:text-sm font-bold transition flex items-center gap-2">
+              <i class="fa-solid fa-lock"></i>
+              <span>Kunci Sesi</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Sub-Navigasi Admin -->
+        <div class="flex flex-wrap gap-2 border-b border-stone-200 pb-3">
+          <button onclick="switchAdminSubtab('orders')" id="admin-sub-orders" class="admin-sub-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-charcoal text-white transition">
+            <i class="fa-solid fa-list-check mr-1.5"></i>Daftar Pesanan & Progres
+          </button>
+          <button onclick="switchAdminSubtab('logs')" id="admin-sub-logs" class="admin-sub-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-600 border border-stone-200 hover:bg-stone-100 transition flex items-center gap-1.5">
+            <i class="fa-brands fa-whatsapp text-emerald-600"></i>
+            <span>Log & Preview Notif WA/Email</span>
+            <span id="adminLogCounter" class="px-1.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10px] font-bold">2</span>
+          </button>
+          <button onclick="switchAdminSubtab('settings')" id="admin-sub-settings" class="admin-sub-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white text-slate-600 border border-stone-200 hover:bg-stone-100 transition">
+            <i class="fa-solid fa-gear mr-1.5"></i>Pengaturan Gateway WA & Email
+          </button>
+        </div>
+
+        <!-- SUB-TAB 1: DAFTAR PESANAN -->
+        <div id="admin-panel-orders" class="admin-subpanel space-y-6">
+          <!-- KPI Ringkas -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="bg-white p-5 rounded-3xl border border-stone-200/80 shadow-sm">
+              <span class="text-xs text-slate-500 font-semibold">Total Booking Aktif</span>
+              <p id="adminStatOrders" class="font-serif-title text-3xl font-bold text-charcoal mt-1">3</p>
+            </div>
+            <div class="bg-white p-5 rounded-3xl border border-stone-200/80 shadow-sm">
+              <span class="text-xs text-slate-500 font-semibold">DP Terkonfirmasi</span>
+              <p id="adminStatRevenue" class="font-serif-title text-2xl sm:text-3xl font-bold text-emerald-700 mt-1">Rp 875.000</p>
+            </div>
+            <div class="bg-white p-5 rounded-3xl border border-stone-200/80 shadow-sm">
+              <span class="text-xs text-slate-500 font-semibold">Notif WA & Email Terkirim</span>
+              <p id="adminStatNotifSent" class="font-serif-title text-3xl font-bold text-gold-dark mt-1">2</p>
+            </div>
+            <div class="bg-white p-5 rounded-3xl border border-stone-200/80 shadow-sm">
+              <span class="text-xs text-slate-500 font-semibold">Status Gateway</span>
+              <p class="text-sm font-bold text-emerald-600 mt-2 flex items-center gap-1.5">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> Aktif Otomatis
+              </p>
+            </div>
+          </div>
+
+          <!-- Panel Upload Foto Proofing oleh Fotografer / Admin -->
+          <div class="bg-white p-5 sm:p-6 rounded-3xl border border-stone-200/80 shadow-sm space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <h3 class="font-bold text-lg text-charcoal flex items-center gap-2">
+                  <i class="fa-solid fa-cloud-arrow-up text-gold-dark"></i>
+                  <span>Upload Foto Sesi ke Galeri Klien (Proofing)</span>
+                </h3>
+                <p class="text-xs text-slate-500 mt-0.5">Pilih Kode Booking klien lalu unggah foto preview dari komputer/HP agar langsung muncul di Portal Klien.</p>
+              </div>
+              <span class="px-3 py-1 rounded-full bg-gold/15 text-gold-dark text-[11px] font-bold self-start">Sync Real-Time ke Portal</span>
+            </div>
+
+            <div class="grid sm:grid-cols-12 gap-4 items-end">
+              <div class="sm:col-span-5">
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Pilih Pesanan / Kode Booking Klien</label>
+                <select id="adminUploadOrderSelect" onchange="renderAdminUploadedGalleryPreview()" class="w-full px-3.5 py-2.5 rounded-2xl border border-stone-300 bg-ivory text-xs sm:text-sm font-semibold text-charcoal focus:outline-none focus:border-gold">
+                <!-- Diisi via JS -->
+                </select>
+              </div>
+              <div class="sm:col-span-4">
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Pilih File Foto (Bisa Banyak Sekaligus)</label>
+                <input type="file" id="adminPhotoFilesInput" accept="image/*" multiple class="w-full text-xs text-slate-600 file:mr-3 file:py-2 file:px-3.5 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-charcoal file:text-white hover:file:bg-navy cursor-pointer border border-stone-300 rounded-2xl p-1 bg-ivory" />
+              </div>
+              <div class="sm:col-span-3">
+                <button type="button" onclick="handleAdminPhotoUpload()" class="w-full py-2.5 px-4 rounded-2xl bg-gold hover:bg-gold-dark text-navy font-extrabold text-xs sm:text-sm shadow-sm transition flex items-center justify-center gap-2">
+                  <i class="fa-solid fa-upload"></i>
+                  <span>Unggah ke Galeri</span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <!-- Pratinjau & Tombol Hapus Foto Galeri per Klien -->
+            <div class="pt-4 border-t border-stone-200/80 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <p class="text-xs font-bold text-slate-700">
+                  Foto di Galeri Klien Terpilih: <span id="adminUploadedPhotoCount" class="text-gold-dark">0 Foto</span>
+                </p>
+                <button type="button" onclick="adminClearAllClientPhotos()" class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] font-bold transition flex items-center gap-1.5">
+                  <i class="fa-solid fa-trash-can"></i>
+                  <span>Kosongkan Galeri Klien Ini</span>
+                </button>
+              </div>
+              <div id="adminUploadedGalleryGrid" class="grid grid-cols-3 sm:grid-cols-6 lg:grid-cols-8 gap-2.5">
+                <!-- Diisi via JS -->
+              </div>
+            </div>
+
+          <!-- Tabel Manajemen Pesanan -->
+          <div class="bg-white rounded-3xl border border-stone-200/80 shadow-sm overflow-hidden">
+            <div class="p-5 sm:p-6 border-b border-stone-200 flex items-center justify-between">
+              <h3 class="font-bold text-lg text-charcoal">Daftar Pesanan Masuk</h3>
+              <span class="text-xs text-slate-500">Ubah tahap untuk memperbarui Portal Klien secara langsung</span>
+            </div>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-ivory text-slate-500 text-xs uppercase border-b border-stone-200">
+                    <th class="py-3.5 px-5 font-bold">Kode & Klien</th>
+                    <th class="py-3.5 px-5 font-bold">Paket & Jadwal</th>
+                    <th class="py-3.5 px-5 font-bold">Foto Dipilih</th>
+                    <th class="py-3.5 px-5 font-bold">Tahap Pengerjaan</th>
+                    <th class="py-3.5 px-5 font-bold text-right">Aksi</th>
+                  </tr>
+                </thead>
+                <tbody id="adminOrderTableBody" class="divide-y divide-stone-200 text-sm">
+                  <!-- Diisi via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 2: LOG & PREVIEW PESAN WA & EMAIL ADMIN -->
+        <div id="admin-panel-logs" class="admin-subpanel hidden grid lg:grid-cols-12 gap-6 items-start">
+          <!-- Daftar Riwayat Log -->
+          <div class="lg:col-span-5 bg-white rounded-3xl border border-stone-200/80 shadow-sm overflow-hidden">
+            <div class="p-5 border-b border-stone-200">
+              <h3 class="font-bold text-base text-charcoal">Riwayat Trigger Notifikasi</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Klik item di bawah untuk melihat isi pesan WA & Email yang diterima Admin.</p>
+            </div>
+            <div id="adminFullLogList" class="divide-y divide-stone-100 max-h-[520px] overflow-y-auto">
+              <!-- Diisi via JS -->
+            </div>
+          </div>
+
+          <!-- Preview Tampilan WhatsApp & Email -->
+          <div class="lg:col-span-7 space-y-5">
+            <!-- Preview WhatsApp Bubble -->
+            <div class="bg-[#EFEAE2] rounded-3xl border border-stone-300 shadow-sm overflow-hidden">
+              <div class="bg-[#075E54] text-white px-5 py-3.5 flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center">
+                    <i class="fa-brands fa-whatsapp text-lg"></i>
+                  </div>
+                  <div>
+                    <h4 class="font-bold text-sm">NILAS.ku System Bot (WhatsApp Alert)</h4>
+                    <p class="text-[11px] text-emerald-200">Terkirim otomatis ke WA Admin</p>
+                  </div>
+                </div>
+                <span id="previewWaTarget" class="text-xs font-bold text-emerald-200">+62 812-7890-1234</span>
+              </div>
+              <div class="p-5">
+                <div class="bg-white rounded-2xl rounded-tl-none p-4 shadow-sm max-w-lg text-xs sm:text-sm text-slate-800 whitespace-pre-line leading-relaxed font-sans" id="previewWaBody">
+                  <!-- Diisi via JS -->
+                </div>
+                <div class="mt-4 flex flex-wrap gap-2">
+                  <button onclick="openDirectWhatsApp()" class="px-4 py-2 rounded-xl bg-[#25D366] hover:bg-[#1EBE5D] text-white text-xs font-bold flex items-center gap-2 shadow-sm transition">
+                    <i class="fa-brands fa-whatsapp text-sm"></i>
+                    <span>Buka & Kirim Langsung ke WhatsApp</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Preview Email Alert -->
+            <div class="bg-white rounded-3xl border border-stone-200/80 shadow-sm overflow-hidden">
+              <div class="bg-slate-800 text-white px-5 py-3.5 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                  <i class="fa-solid fa-envelope-open-text text-gold"></i>
+                  <span class="font-bold text-sm">Email Notification Preview</span>
+                </div>
+                <span id="previewEmailTarget" class="text-xs text-slate-300">admin@nilasku.id</span>
+              </div>
+              <div class="p-5 space-y-3">
+                <div class="border-b border-stone-200 pb-3">
+                  <p class="text-xs text-slate-500">Subject:</p>
+                  <p id="previewEmailSubject" class="font-bold text-sm text-charcoal mt-0.5">-</p>
+                </div>
+                <div id="previewEmailBody" class="text-xs sm:text-sm text-slate-700 bg-ivory p-4 rounded-2xl border border-stone-200 leading-relaxed">
+                  <!-- Diisi via JS -->
+                </div>
+                <div class="pt-1">
+                  <button onclick="openDirectMailto()" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-2 shadow-sm transition">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span>Buka Aplikasi Email (Mailto)</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-TAB 3: PENGATURAN GATEWAY NOTIFIKASI WA & EMAIL -->
+        <div id="admin-panel-settings" class="admin-subpanel hidden bg-white p-6 sm:p-8 rounded-3xl border border-stone-200/80 shadow-sm">
+          <div class="max-w-4xl space-y-6">
+            <div>
+              <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-bold">REAL API INTEGRATION</span>
+              <h3 class="font-serif-title text-2xl font-bold text-charcoal mt-2">Konfigurasi Pengiriman Nyata ke WhatsApp & Email Anda</h3>
+              <p class="text-sm text-slate-600 mt-1">Masukkan nomor WhatsApp & Email Anda. Untuk pengiriman otomatis 100% di latar belakang, isi API Token di bawah (tersimpan otomatis di browser Anda).</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6 pt-2">
+              <!-- Kartu Setting WhatsApp (Fonnte Real API) -->
+              <div class="p-5 rounded-2xl bg-ivory border border-stone-200 space-y-4">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2.5">
+                    <i class="fa-brands fa-whatsapp text-2xl text-emerald-600"></i>
+                    <div>
+                      <h4 class="font-bold text-sm text-charcoal">WhatsApp Gateway (Fonnte API)</h4>
+                      <span class="text-[11px] text-slate-500">Kirim otomatis ke WA Anda</span>
+                    </div>
+                  </div>
+                  <input type="checkbox" id="cfgWaEnabled" checked class="w-5 h-5 accent-emerald-600 cursor-pointer" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Nomor WhatsApp Admin Tujuan (Gunakan 628...)</label>
+                  <input type="text" id="cfgAdminWa" value="6281278901234" placeholder="Contoh: 6281234567890" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm font-semibold bg-white" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Fonnte API Token <span class="font-normal text-slate-500">(Opsional untuk Auto-Send)</span></label>
+                  <input type="password" id="cfgFonnteToken" placeholder="Tempel Token dari fonnte.com" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm bg-white" />
+                  <p class="text-[11px] text-slate-500 mt-1.5 leading-relaxed">
+                    Daftar gratis di <b>fonnte.com</b> &rarr; scan QR WA pengirim &rarr; salin Token. Jika dikosongkan, sistem menyediakan tombol kirim langsung via <i>wa.me</i>.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Kartu Setting Email (EmailJS Real API) -->
+              <div class="p-5 rounded-2xl bg-ivory border border-stone-200 space-y-4">
+                <div class="flex items-center justify-between">
+                  <div class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-envelope text-2xl text-blue-600"></i>
+                    <div>
+                      <h4 class="font-bold text-sm text-charcoal">Real Email Delivery (EmailJS)</h4>
+                      <span class="text-[11px] text-slate-500">Masuk langsung ke Inbox Gmail Anda</span>
+                    </div>
+                  </div>
+                  <input type="checkbox" id="cfgEmailEnabled" checked class="w-5 h-5 accent-blue-600 cursor-pointer" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1">Alamat Email Admin Penerima</label>
+                  <input type="email" id="cfgAdminEmail" value="admin@nilasku.id" placeholder="emailanda@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm font-semibold bg-white" />
+                </div>
+                <div class="grid grid-cols-1 gap-2.5">
+                  <div>
+                    <label class="block text-[11px] font-bold text-slate-700 mb-1">EmailJS Public Key</label>
+                    <input type="text" id="cfgEmailJsPublic" placeholder="Contoh: user_xxxxxxxxxxxx" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs bg-white" />
+                  </div>
+                  <div class="grid grid-cols-2 gap-2">
+                    <div>
+                      <label class="block text-[11px] font-bold text-slate-700 mb-1">Service ID</label>
+                      <input type="text" id="cfgEmailJsService" placeholder="service_xxxxx" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs bg-white" />
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-bold text-slate-700 mb-1">Template ID</label>
+                      <input type="text" id="cfgEmailJsTemplate" placeholder="template_xxxxx" class="w-full px-3 py-2 rounded-xl border border-stone-300 text-xs bg-white" />
+                    </div>
+                  </div>
+                </div>
+                <p class="text-[11px] text-slate-500 leading-relaxed">
+                  Buat akun gratis di <b>emailjs.com</b>, hubungkan Gmail Anda, lalu isi 3 kode di atas agar email langsung terkirim otomatis.
+                </p>
+              </div>
+            </div>
+
+            <!-- Checklist Event Trigger -->
+            <div class="p-5 rounded-2xl bg-ivory border border-stone-200">
+              <h4 class="font-bold text-sm text-charcoal mb-3">Aktifkan Pemicu (Trigger) Notifikasi Otomatis Saat:</h4>
+              <div class="space-y-2.5 text-sm">
+                <label class="flex items-center gap-3 cursor-pointer">
+                  <input type="checkbox" id="trigBooking" checked class="w-4 h-4 accent-gold" />
+                  <span><b>Booking Baru & Pembayaran DP Berhasil</b> (Webhook Payment Gateway terkonfirmasi)</span>
+                </label>
+                <label class="flex items-center gap-3 cursor-pointer">
+                  <input type="checkbox" id="trigProofing" checked class="w-4 h-4 accent-gold" />
+                  <span><b>Klien Selesai Memilih Foto (Submit Proofing)</b> (Tim editor langsung tahu foto siap diedit)</span>
+                </label>
+                <label class="flex items-center gap-3 cursor-pointer">
+                  <input type="checkbox" id="trigReminder" checked class="w-4 h-4 accent-gold" />
+                  <span><b>Pengingat Otomatis H-1 Sesi Foto</b> (Dikirim serentak ke Admin & Wisudawan)</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Pengaturan Ubah PIN Keamanan Admin -->
+            <div class="p-5 rounded-2xl bg-amber-50/60 border border-amber-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <h4 class="font-bold text-sm text-charcoal flex items-center gap-2">
+                  <i class="fa-solid fa-key text-gold-dark"></i>
+                  <span>Ubah PIN Rahasia Panel Admin</span>
+                </h4>
+                <p class="text-xs text-slate-600 mt-0.5">Ganti PIN default agar hanya tim internal NILAS.ku yang bisa mengakses halaman ini.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <input type="text" id="cfgNewAdminPin" maxlength="12" placeholder="PIN Baru (Min. 4 digit)" class="px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm font-bold bg-white w-44" />
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <button onclick="saveAdminNotifSettings()" class="px-6 py-3 rounded-2xl bg-charcoal hover:bg-navy text-white font-bold text-sm transition">
+                Simpan Pengaturan API & PIN
+              </button>
+              <button type="button" onclick="triggerTestNotification(this)" class="px-5 py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition flex items-center gap-2">
+                <i class="fa-solid fa-paper-plane"></i>
+                    <span>Kirim Test ke WA & Email Saya</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+ <!-- MODAL GALERI KATEGORI PORTOFOLIO -->
+  <div id="portfolioAlbumModal" onclick="if(event.target === this) closePortfolioAlbumModal()" class="hidden fixed inset-0 z-50 bg-navy/80 backdrop-blur-sm flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-3xl max-w-4xl w-full max-h-[88vh] sm:max-h-[90vh] flex flex-col shadow-2xl border border-stone-200 overflow-hidden">
+      <!-- Header Modal -->
+      <div class="px-5 py-3.5 sm:px-6 sm:py-4 bg-charcoal text-white flex items-center justify-between gap-3 shrink-0">
+        <div>
+          <span id="albumModalTag" class="px-2.5 py-0.5 rounded-full bg-gold/20 text-gold text-[10px] sm:text-[11px] font-bold uppercase tracking-wider">Kategori</span>
+          <h3 id="albumModalTitle" class="font-serif-title text-lg sm:text-2xl font-bold mt-1 leading-tight">Koleksi Foto Wisuda</h3>
+          <p id="albumModalSubtitle" class="text-[11px] sm:text-xs text-slate-300 mt-0.5 line-clamp-2">Contoh hasil pemotretan & tone warna studio NILAS.ku</p>
+        </div>
+        <button onclick="closePortfolioAlbumModal()" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white transition shrink-0">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Grid Kumpulan Foto Kategori (Responsif & Proporsional di HP maupun Desktop) -->
+      <div id="albumModalGrid" class="flex-1 min-h-0 p-4 sm:p-6 overflow-y-auto overscroll-contain grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 bg-ivory">
+        <!-- Diisi via JS -->
+      </div>
+
+      <!-- Footer Aksi Cepat -->
+      <div class="px-5 py-3.5 sm:px-6 sm:py-4 bg-white border-t border-stone-200 flex flex-col sm:flex-row items-center justify-between gap-2.5 shrink-0">
+        <p class="text-[11px] sm:text-xs text-slate-600 text-center sm:text-left">Tertarik dengan konsep foto seperti ini untuk wisudamu?</p>
+        <div class="flex items-center gap-2.5 w-full sm:w-auto">
+          <button onclick="closePortfolioAlbumModal()" class="flex-1 sm:flex-none px-4 py-2.5 rounded-xl border border-stone-300 text-slate-700 hover:bg-stone-100 text-xs font-bold transition">
+            Tutup Galeri
+          </button>
+          <button onclick="bookFromAlbumModal()" class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl bg-charcoal hover:bg-navy text-white text-xs font-bold transition flex items-center justify-center gap-2">
+            <i class="fa-regular fa-calendar-check text-gold"></i>
+            <span>Booking Paket Ini</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL LIGHTBOX FULLSCREEN PHOTO VIEWER (DETAIL FOTO LAYAR PENUH) -->
+  <div id="photoLightboxModal" onclick="if(event.target === this) closePhotoLightbox()" class="hidden fixed inset-0 z-[70] bg-black/95 backdrop-blur-md flex flex-col justify-between p-3 sm:p-6">
+    <!-- Top Bar Lightbox -->
+    <div class="flex items-center justify-between text-white max-w-6xl w-full mx-auto">
+      <div class="flex items-center gap-2.5">
+        <span id="lightboxCounterBadge" class="px-3 py-1 rounded-full bg-gold/20 border border-gold/40 text-gold text-xs font-bold">
+          1 / 6
+        </span>
+        <p id="lightboxCaptionText" class="text-xs sm:text-sm font-semibold text-slate-200 truncate max-w-[200px] sm:max-w-md">
+          Detail Foto Wisuda
+        </p>
+      </div>
+      <button type="button" onclick="closePhotoLightbox()" class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+    </div>
+
+    <!-- Main Fullscreen Image & Navigation Arrows -->
+    <div class="relative flex-1 min-h-0 flex items-center justify-center my-3 max-w-6xl w-full mx-auto">
+      <button type="button" id="lightboxPrevBtn" onclick="navigatePhotoLightbox(-1)" aria-label="Foto Sebelumnya" class="absolute left-1 sm:left-3 z-10 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/60 hover:bg-gold hover:text-navy text-white border border-white/20 flex items-center justify-center transition shadow-lg">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+
+      <img
+        id="lightboxFullImage"
+        src=""
+        alt="Detail Foto Layar Penuh"
+        class="max-h-[76vh] sm:max-h-[80vh] max-w-full w-auto h-auto object-contain rounded-2xl shadow-2xl select-none"
+      />
+
+      <button type="button" id="lightboxNextBtn" onclick="navigatePhotoLightbox(1)" aria-label="Foto Berikutnya" class="absolute right-1 sm:right-3 z-10 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/60 hover:bg-gold hover:text-navy text-white border border-white/20 flex items-center justify-center transition shadow-lg">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+    </div>
+
+    <!-- Bottom Hint -->
+    <div class="text-center text-[11px] text-slate-400">
+      Gunakan tombol panah kiri/kanan untuk menggeser foto &bull; Klik area gelap atau tombol &times; untuk kembali
+    </div>
+  </div>
+
+  <!-- MODAL PEMBAYARAN & KONFIRMASI BOOKING -->
+  <div id="paymentModal" class="hidden fixed inset-0 z-50 bg-navy/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-stone-200 relative">
+      <button onclick="closePaymentModal()" class="absolute top-5 right-5 w-8 h-8 rounded-full bg-stone-100 hover:bg-stone-200 flex items-center justify-center text-slate-600">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <!-- Step A: Menunggu Pembayaran -->
+      <div id="modalStepPay" class="text-center">
+        <span class="px-3 py-1 rounded-full bg-amber-100 text-amber-800 text-xs font-bold">Slot Dikunci Sementara (15:00)</span>
+        <h3 class="font-serif-title text-2xl font-bold text-charcoal mt-3">Selesaikan Pembayaran DP</h3>
+        <p id="modalPayMethodLabel" class="text-xs text-slate-500 mt-1">Metode: QRIS Instan</p>
+
+        <div class="my-5 p-4 rounded-2xl bg-ivory border border-stone-200 flex flex-col items-center">
+          <div class="w-40 h-40 bg-white p-3 rounded-2xl border border-stone-300 flex items-center justify-center shadow-inner">
+            <i class="fa-solid fa-qrcode text-7xl text-charcoal"></i>
+          </div>
+          <p class="text-xs text-slate-500 mt-3">Nominal DP (50%)</p>
+          <p id="modalDpAmount" class="text-2xl font-extrabold text-charcoal">Rp 175.000</p>
+        </div>
+
+        <button onclick="confirmSimulatedPayment()" class="w-full py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-circle-check"></i>
+          <span>Simulasikan Pembayaran Berhasil</span>
+        </button>
+      </div>
+
+      <!-- Step B: Sukses & Notifikasi Terkirim -->
+      <div id="modalStepSuccess" class="hidden text-center">
+        <div class="w-16 h-16 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center text-3xl mx-auto mb-3">
+          <i class="fa-solid fa-check"></i>
+        </div>
+        <h3 class="font-serif-title text-2xl font-bold text-charcoal">Jadwal Terkunci!</h3>
+        <p class="text-xs text-slate-500 mt-1">Kode Booking: <span id="modalBookingCode" class="font-bold text-charcoal">NLS-2026-882</span></p>
+
+        <!-- Konfirmasi Privasi Klien (Tidak mengekspos Nomor/Email Pribadi Admin) -->
+        <div class="text-left p-4 rounded-2xl bg-emerald-50/80 border border-emerald-200 my-4 space-y-2 text-xs">
+          <p class="font-bold text-emerald-900 flex items-center gap-1.5">
+            <i class="fa-solid fa-shield-check text-emerald-600"></i>
+            <span>Konfirmasi Sistem Otomatis:</span>
+          </p>
+          <p class="text-emerald-800 leading-relaxed">
+            Jadwal pemotretan Anda telah resmi terkunci di kalender studio <b>NILAS.ku</b>. Notifikasi pesanan otomatis telah diteruskan ke sistem Admin & Fotografer kami.
+          </p>
+          <p class="text-[11px] text-emerald-700 font-medium pt-0.5">
+            <i class="fa-brands fa-whatsapp text-emerald-600 mr-1"></i> Simpan Kode Booking di atas untuk memantau progres & memilih foto di <b>Portal Klien</b>.
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <button onclick="goToCreatedPortalOrder()" class="w-full py-3.5 rounded-2xl bg-charcoal hover:bg-navy text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-2">
+            <i class="fa-regular fa-images text-gold"></i>
+            <span>Masuk ke Portal Klien Sekarang</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm"></div>
+
+  <!-- FOOTER -->
+  <footer class="bg-charcoal text-slate-400 py-8 border-t border-slate-800 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div class="flex items-center gap-2">
+        <span class="font-serif-title text-lg font-bold text-white">NILAS<span class="text-gold">.ku</span></span>
+        <span>&bull; Platform Resmi Jasa Fotografi Wisuda</span>
+      </div>
+      <p>Single-Vendor Studio System &bull; Booking Real-Time & Smart Client Proofing</p>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    // --- 1. DATA MASTER & STATE APLIKASI ---
+    const packagesData = [
+      {
+        id: 'pkg-personal',
+        name: 'Personal Graduation',
+        price: 350000,
+        duration: '60 Menit Sesi',
+        editedQuota: 10,
+        features: ['1 Wisudawan', '10 Foto Edited High-Res', 'Semua File Mentah (Cloud)', '1 Lokasi Kampus']
+      },
+      {
+        id: 'pkg-couple',
+        name: 'Couple / Bestie',
+        price: 550000,
+        duration: '90 Menit Sesi',
+        editedQuota: 15,
+        popular: true,
+        features: ['2 Wisudawan / Pasangan', '15 Foto Edited High-Res', 'Semua File Mentah (Cloud)', 'Bebas 2 Spot Kampus']
+      },
+      {
+        id: 'pkg-family',
+        name: 'Family & Group',
+        price: 850000,
+        duration: '120 Menit Sesi',
+        editedQuota: 25,
+        features: ['Wisudawan + Keluarga/Grup', '25 Foto Edited High-Res', 'Semua File Mentah (Cloud)', 'Cetak 10R + Bingkai']
+      }
+    ];
+
+    const addonsData = [
+      { id: 'add-time', name: 'Tambah Durasi (+30 Menit)', price: 150000 },
+      { id: 'add-album', name: 'Cetak Photobook Eksklusif', price: 200000 },
+      { id: 'add-express', name: 'Express Editing (Selesai 24 Jam)', price: 100000 },
+      { id: 'add-reel', name: 'Video Cinematic Reel (1 Menit)', price: 250000 }
+    ];
+
+    const timeSlotsMaster = [
+      { id: 'slot-1', label: 'Sesi Pagi 1 (07.30 - 09.00)', booked: true },
+      { id: 'slot-2', label: 'Sesi Pagi 2 (09.30 - 11.00)', booked: false },
+      { id: 'slot-3', label: 'Sesi Siang (13.00 - 14.30)', booked: false },
+      { id: 'slot-4', label: 'Sesi Sore (15.30 - 17.00)', booked: false }
+    ];
+
+    const portfolioItems = [
+      {
+        category: '1',
+        title: 'Potret Klasik Gedung Rektorat',
+        tag: 'Nilas.ku 1',
+        img: 'images/nilas1.jpg'
+      },
+      {
+        category: '2',
+        title: 'Selebrasi Sahabat Seperjuangan',
+        tag: 'Nilas.ku 2',
+        img: 'images/nilas2.jpg'
+      },
+      {
+        category: '3',
+        title: 'Kebahagiaan Bersama Orang Tua',
+        tag: 'Nilas.ku 3',
+        img: 'images/nilas3.jpg'
+      },
+      {
+        category: '4',
+        title: 'Candid Golden Hour Kampus',
+        tag: 'Nilas.ku 4',
+        img: 'images/nilas4.jpg'
+      },
+      {
+        category: '5',
+        title: 'Momen Toga Berdua',
+        tag: 'Nilas.ku 5',
+        img: 'images/nilas5.jpg'
+      },
+      {
+        category: '6',
+        title: 'Foto Angkatan & Sahabat',
+        tag: 'Nilas.ku 6',
+        img: 'images/nilas6.jpg'
+      }
+    ];
+
+    // Koleksi Contoh Foto Tambahan per Kategori saat Kartu Portofolio Diklik
+    const portfolioCategoryAlbums = {
+      1: {
+        tag: 'Kategori Personal',
+        title: 'Galeri Wisuda Nilas.ku',
+        subtitle: 'Eksplorasi gaya formal, candid estetik, hingga golden hour di area kampus.',
+        packageId: 'pkg-personal',
+        photos: [
+          { caption: 'Potret Klasik Gedung Rektorat', img: 'images/nilas1.1.jpg' },
+          { caption: 'Candid Golden Hour Kampus', img: 'images/nilas1.2.jpg' },
+          { caption: 'Detail Toga & Selempang Cumlaude', img: 'images/nilas1.3.jpg' },
+          { caption: 'Pose Santai Taman Fakultas', img: 'images/nilas1.4.jpg' },
+          { caption: 'Ekspresi Bahagia Hari Kelulusan', img: 'images/nilas1.5.jpg' },
+          { caption: 'Siluet Sore Hari di Koridor Kampus', img: 'images/nilas1.6.jpg' }
+        ]
+      },
+      2: {
+        tag: 'Kategori Couple / Bestie',
+        title: 'Galeri Wisuda Nilas.ku',
+        subtitle: 'Abadikan momen kompak bersama pasangan maupun sahabat seperjuangan kuliah.',
+        packageId: 'pkg-couple',
+        photos: [
+          { caption: 'Selebrasi Sahabat Seperjuangan', img: 'images/nilas2.1.jpg' },
+          { caption: 'Momen Toga Berdua', img: 'images/nilas2.2.jpg' },
+          { caption: 'Candid Tertawa Bersama Bestie', img: 'images/nilas2.3.jpg' },
+          { caption: 'Potret Berdua dengan Buket Bunga', img: 'images/nilas2.4.jpg' },
+          { caption: 'Jalan Santai di Pelataran Wisuda', img: 'images/nilas2.5.jpg' },
+          { caption: 'Pose Kompak Satu Almamater', img: 'images/nilas2.6.jpg' }
+        ]
+      },
+      3: {
+        tag: 'Kategori Keluarga & Grup',
+        title: 'Galeri Wisuda Nilas.ku',
+        subtitle: 'Kehangatan momen penuh haru dan bangga bersama orang tua, keluarga besar, dan teman satu jurusan.',
+        packageId: 'pkg-family',
+        photos: [
+          { caption: 'Kebahagiaan Bersama Orang Tua', img: 'images/nilas3.1.jpg' },
+          { caption: 'Foto Angkatan & Sahabat', img: 'images/nilas3.2.jpg' },
+          { caption: 'Selebrasi Lempar Topi Toga Bersama', img: 'images/nilas3.3.jpg' },
+          { caption: 'Potret Formal Keluarga Inti', img: 'images/nilas3.4.jpg' },
+          { caption: 'Momen Hangat Pelukan Orang Tua', img: 'images/nilas3.5.jpg' },
+          { caption: 'Foto Grup Satu Fakultas', img: 'images/nilas3.6.jpg' }
+        ]
+      },
+      4: {
+        tag: 'Kategori Personal',
+        title: 'Galeri Wisuda Nilas.ku',
+        subtitle: 'Eksplorasi gaya formal, candid estetik, hingga golden hour di area kampus.',
+        packageId: 'pkg-personal',
+        photos: [
+          { caption: 'Potret Klasik Gedung Rektorat', img: 'images/nilas4.1.jpg' },
+          { caption: 'Candid Golden Hour Kampus', img: 'images/nilas4.2.jpg' },
+          { caption: 'Detail Toga & Selempang Cumlaude', img: 'images/nilas4.3.jpg' },
+          { caption: 'Pose Santai Taman Fakultas', img: 'images/nilas4.4.jpg' },
+          { caption: 'Ekspresi Bahagia Hari Kelulusan', img: 'images/nilas4.5.jpg' },
+          { caption: 'Siluet Sore Hari di Koridor Kampus', img: 'images/nilas4.6.jpg' }
+        ]
+      },
+      5: {
+        tag: 'Kategori Couple / Bestie',
+        title: 'Galeri Wisuda Nilas.ku',
+        subtitle: 'Abadikan momen kompak bersama pasangan maupun sahabat seperjuangan kuliah.',
+        packageId: 'pkg-couple',
+        photos: [
+          { caption: 'Selebrasi Sahabat Seperjuangan', img: 'images/nilas5.1.jpg' },
+          { caption: 'Momen Toga Berdua', img: 'images/nilas5.2.jpg' },
+          { caption: 'Candid Tertawa Bersama Bestie', img: 'images/nilas5.3.jpg' },
+          { caption: 'Potret Berdua dengan Buket Bunga', img: 'images/nilas5.4.jpg' },
+          { caption: 'Jalan Santai di Pelataran Wisuda', img: 'images/nilas5.5.jpg' },
+          { caption: 'Pose Kompak Satu Almamater', img: 'images/nilas5.6.jpg' }
+        ]
+      },
+      6: {
+        tag: 'Kategori Keluarga & Grup',
+        title: 'Galeri Wisuda Nilas.ku',
+        subtitle: 'Kehangatan momen penuh haru dan bangga bersama orang tua, keluarga besar, dan teman satu jurusan.',
+        packageId: 'pkg-family',
+        photos: [
+          { caption: 'Kebahagiaan Bersama Orang Tua', img: 'images/nilas6.1.jpg' },
+          { caption: 'Foto Angkatan & Sahabat', img: 'images/nilas6.2.jpg' },
+          { caption: 'Selebrasi Lempar Topi Toga Bersama', img: 'images/nilas6.3.jpg' },
+          { caption: 'Potret Formal Keluarga Inti', img: 'images/nilas6.4.jpg' },
+          { caption: 'Momen Hangat Pelukan Orang Tua', img: 'images/nilas6.5.jpg' },
+          { caption: 'Foto Grup Satu Fakultas', img: 'images/nilas6.6.jpg' }
+        ]
+      }
+    };
+
+    let activeModalPackageId = 'pkg-personal';
+    let activeAlbumCategory = 'personal';
+
+    // Daftar foto mentah simulasi untuk Portal Klien
+    const sampleProofingPhotos = [
+      { id: 'IMG_0101', url: 'https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&w=600&q=75' },
+      { id: 'IMG_0102', url: 'https://images.unsplash.com/photo-1541339907198-e08756dedf3f?auto=format&fit=crop&w=600&q=75' },
+      { id: 'IMG_0103', url: 'https://images.unsplash.com/photo-1627556704290-2b1f5853ff78?auto=format&fit=crop&w=600&q=75' },
+      { id: 'IMG_0104', url: 'https://images.unsplash.com/photo-1564981797816-1043664bf78d?auto=format&fit=crop&w=600&q=75' },
+      { id: 'IMG_0105', url: 'https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=600&q=75' },
+      { id: 'IMG_0106', url: 'https://images.unsplash.com/photo-1523580494863-6f3031224c94?auto=format&fit=crop&w=600&q=75' },
+      { id: 'IMG_0107', url: 'https://images.unsplash.com/photo-1529390079861-591de354faf5?auto=format&fit=crop&w=600&q=75' },
+      { id: 'IMG_0108', url: 'https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=600&q=75' }
+    ];
+
+    // State Booking Aktif
+    let selectedPackageId = 'pkg-couple';
+    let selectedAddonIds = [];
+    let selectedSlotLabel = 'Sesi Pagi 2 (09.30 - 11.00)';
+    let selectedPaymentMethod = 'QRIS Instan';
+    let pendingOrderDraft = null;
+
+    // Database Pesanan Simulasi
+    let ordersDatabase = [
+      {
+        code: 'NLS-2026-104',
+        clientName: 'Nadya Shafira, S.E.',
+        phone: '0812-3456-7890',
+        packageName: 'Couple / Bestie',
+        quota: 15,
+        date: '2026-12-12',
+        slot: 'Sesi Pagi 1 (07.30 - 09.00)',
+        location: 'GSG Unila',
+        dpAmount: 275000,
+        stage: 3, // 1: Terkonfirmasi, 2: Sesi Foto, 3: Seleksi Klien, 4: Editing, 5: Siap Unduh
+        selectedPhotos: ['IMG_0101', 'IMG_0102', 'IMG_0104']
+      },
+      {
+        code: 'NLS-2026-105',
+        clientName: 'Rizky Pratama, S.T.',
+        phone: '0857-9988-1122',
+        packageName: 'Personal Graduation',
+        quota: 10,
+        date: '2026-12-12',
+        slot: 'Sesi Siang (13.00 - 14.30)',
+        location: 'Fakultas Teknik Unila',
+        dpAmount: 175000,
+        stage: 4,
+        selectedPhotos: ['IMG_0101', 'IMG_0103', 'IMG_0105', 'IMG_0106', 'IMG_0108']
+      },
+      {
+        code: 'NLS-2026-106',
+        clientName: 'Dinda & Keluarga',
+        phone: '0821-4455-6677',
+        packageName: 'Family & Group',
+        quota: 25,
+        date: '2026-12-13',
+        slot: 'Sesi Pagi 2 (09.30 - 11.00)',
+        location: 'Rektorat UIN Raden Intan',
+        dpAmount: 425000,
+        stage: 5,
+        selectedPhotos: ['IMG_0101', 'IMG_0102', 'IMG_0103', 'IMG_0104', 'IMG_0105', 'IMG_0107']
+      }
+    ];
+
+    let activePortalOrderCode = 'NLS-2026-104';
+
+    // Konfigurasi Notifikasi Admin (WA & Email Real API)
+   let adminNotifConfig = {
+      adminPin: '2026',                           
+      waEnabled: true,
+      emailEnabled: true,
+      adminWa: '6285783202070',                 
+      fonnteToken: 'c9p24Wx3v8XUJMsYRFZa',  
+      adminEmail: 'novantoro120@gmail.com',     
+      emailJsPublicKey: 'PXHF6MPIfIWuqpPIB',    
+      emailJsServiceId: 'service_pqrbeb4',      
+      emailJsTemplateId: 'template_t3z9d2a'   
+    };
+
+    let isAdminAuthenticated = false;
+
+    // Muat pengaturan tersimpan dari localStorage jika ada
+    function loadSavedNotifConfig() {
+      try {
+        const saved = localStorage.getItem('nilasku_notif_config');
+        if (saved) {
+          adminNotifConfig = { ...adminNotifConfig, ...JSON.parse(saved) };
+        }
+        document.getElementById('cfgWaEnabled').checked = adminNotifConfig.waEnabled;
+        document.getElementById('cfgEmailEnabled').checked = adminNotifConfig.emailEnabled;
+        document.getElementById('cfgAdminWa').value = adminNotifConfig.adminWa;
+        document.getElementById('cfgFonnteToken').value = adminNotifConfig.fonnteToken || '';
+        document.getElementById('cfgAdminEmail').value = adminNotifConfig.adminEmail;
+        document.getElementById('cfgEmailJsPublic').value = adminNotifConfig.emailJsPublicKey || '';
+        document.getElementById('cfgEmailJsService').value = adminNotifConfig.emailJsServiceId || '';
+        document.getElementById('cfgEmailJsTemplate').value = adminNotifConfig.emailJsTemplateId || '';
+
+        if (adminNotifConfig.emailJsPublicKey && window.emailjs) {
+          emailjs.init({ publicKey: adminNotifConfig.emailJsPublicKey });
+        }
+      } catch (e) {
+        console.warn('Gagal memuat konfigurasi lokal:', e);
+      }
+    }
+
+    // --- KONTROL KEAMANAN & PRIVASI ADMIN ---
+    function verifyAdminPin(event) {
+      if (event) event.preventDefault();
+      const inputEl = document.getElementById('adminPinInput');
+      const enteredPin = inputEl.value.trim();
+
+      if (enteredPin === adminNotifConfig.adminPin) {
+        isAdminAuthenticated = true;
+        inputEl.value = '';
+        document.getElementById('adminAuthGate').classList.add('hidden');
+        document.getElementById('adminProtectedContent').classList.remove('hidden');
+        document.getElementById('adminBellWrapper').classList.remove('hidden');
+
+        const lockIcon = document.getElementById('navAdminLockIcon');
+        if (lockIcon) {
+          lockIcon.classList.remove('fa-lock', 'text-slate-400');
+          lockIcon.classList.add('fa-lock-open', 'text-emerald-600');
+        }
+        showToast('Akses Admin terverifikasi. Selamat datang kembali!', 'success');
+      } else {
+        showToast('PIN Admin salah! Akses ditolak.', 'error');
+        inputEl.value = '';
+        inputEl.focus();
+      }
+    }
+
+    function lockAdminSession() {
+      isAdminAuthenticated = false;
+      document.getElementById('adminAuthGate').classList.remove('hidden');
+      document.getElementById('adminProtectedContent').classList.add('hidden');
+      document.getElementById('adminBellWrapper').classList.add('hidden');
+      document.getElementById('notifDrawer').classList.add('hidden');
+
+      const lockIcon = document.getElementById('navAdminLockIcon');
+      if (lockIcon) {
+        lockIcon.classList.remove('fa-lock-open', 'text-emerald-600');
+        lockIcon.classList.add('fa-lock', 'text-slate-400');
+      }
+      showToast('Sesi Admin telah dikunci demi keamanan.', 'success');
+    }
+
+    // Riwayat Log Notifikasi yang Terkirim ke Admin
+    let adminNotificationsLog = [
+      {
+        id: 'NOTIF-002',
+        type: 'NEW_BOOKING',
+        title: 'Booking Baru Terkonfirmasi (DP Lunas)',
+        code: 'NLS-2026-106',
+        timestamp: 'Hari ini, 09:15 WIB',
+        unread: true,
+        waMessage: `🔔 *BOOKING BARU MASUK - NILAS.ku*\n\n• *Kode:* NLS-2026-106\n• *Klien:* Dinda & Keluarga (0821-4455-6677)\n• *Paket:* Family & Group\n• *Jadwal:* 2026-12-13 | Sesi Pagi 2 (09.30 - 11.00)\n• *Lokasi:* Rektorat UIN Raden Intan\n• *Status:* DP 50% Lunas (Rp 425.000)`,
+        emailSubject: '[NILAS.ku] Booking Baru #NLS-2026-106 - Dinda & Keluarga',
+        emailHtml: `Halo Admin <b>NILAS.ku</b>,<br><br>Pembayaran DP sebesar <b>Rp 425.000</b> telah diterima otomatis untuk kode booking <b>NLS-2026-106</b> atas nama <b>Dinda & Keluarga</b>. Jadwal telah dikunci pada sistem.`
+      },
+      {
+        id: 'NOTIF-001',
+        type: 'PROOFING_SUBMITTED',
+        title: 'Klien Selesai Memilih Foto (Siap Edit)',
+        code: 'NLS-2026-105',
+        timestamp: 'Kemarin, 19:40 WIB',
+        unread: true,
+        waMessage: `🎨 *SELEKSI FOTO SELESAI - NILAS.ku*\n\n• *Kode:* NLS-2026-105\n• *Klien:* Rizky Pratama, S.T.\n• *Jumlah Dipilih:* 5/10 Foto\n• *Daftar File:* IMG_0101, IMG_0103, IMG_0105, IMG_0106, IMG_0108\n\nTim editor sudah dapat memulai proses retouching.`,
+        emailSubject: '[NILAS.ku] Klien Submit Pilihan Foto #NLS-2026-105',
+        emailHtml: `Halo Tim Editor <b>NILAS.ku</b>,<br><br>Klien <b>Rizky Pratama, S.T.</b> (NLS-2026-105) telah menandai <b>5 foto favorit</b> di Portal Klien dan siap untuk tahap editing.`
+      }
+    ];
+
+    let selectedLogId = 'NOTIF-002';
+
+    // --- 2. INISIALISASI HALAMAN & SPLASH SCREEN ---
+    window.addEventListener('DOMContentLoaded', () => {
+      // Hilangkan Splash Screen dengan transisi halus setelah animasi logo selesai
+      setTimeout(() => {
+        const splash = document.getElementById('nilaskuSplashScreen');
+        if (splash) {
+          splash.classList.add('splash-fade-out');
+          setTimeout(() => splash.remove(), 700);
+        }
+      }, 1950);
+
+      loadSavedNotifConfig();
+
+      // Set default tanggal besok/wisuda terdekat
+      const dateInput = document.getElementById('bookingDate');
+      if (dateInput) {
+        dateInput.value = '2026-12-12';
+      }
+
+      renderPortfolio('all');
+      renderPackages();
+      renderAddons();
+      renderTimeSlots();
+      updateCheckoutSummary();
+      renderPortalOrderSelector();
+      loadPortalOrder(activePortalOrderCode);
+      renderAdminDashboard();
+      renderNotificationCenter();
+    });
+
+    // --- 3. NAVIGASI TAB UTAMA ---
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(`tab-${tabName}`);
+      if (target) target.classList.remove('hidden');
+
+      // Update Desktop Nav
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('bg-white', 'text-charcoal', 'shadow-sm');
+        btn.classList.add('text-slate-600');
+      });
+      const activeDesk = document.getElementById(`nav-${tabName}`);
+      if (activeDesk) {
+        activeDesk.classList.add('bg-white', 'text-charcoal', 'shadow-sm');
+        activeDesk.classList.remove('text-slate-600');
+      }
+
+      // Update Mobile Nav
+      document.querySelectorAll('.mnav-btn').forEach(btn => {
+        btn.classList.remove('font-bold', 'text-charcoal', 'bg-stone-100');
+        btn.classList.add('font-medium', 'text-slate-500');
+      });
+      const activeMob = document.getElementById(`mnav-${tabName}`);
+      if (activeMob) {
+        activeMob.classList.add('font-bold', 'text-charcoal', 'bg-stone-100');
+        activeMob.classList.remove('font-medium', 'text-slate-500');
+      }
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // --- 4. PORTOFOLIO & MODAL ALBUM KATEGORI ---
+    function renderPortfolio(filter) {
+      const grid = document.getElementById('portfolioGrid');
+      const filtered = filter === 'all' ? portfolioItems : portfolioItems.filter(p => p.category === filter);
+
+      grid.innerHTML = filtered.map(item => `
+        <div onclick="openPortfolioAlbum('${item.category}')" class="cursor-pointer group rounded-3xl overflow-hidden bg-ivory border border-stone-200/80 shadow-sm hover:shadow-md transition">
+          <div class="aspect-[4/3] overflow-hidden relative bg-stone-200">
+            <img
+              src="${item.img}"
+              onerror="this.src='https://placehold.co/600x450/1E293B/C69C6D?text=${encodeURIComponent(item.title)}'"
+              alt="${item.title}"
+              class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+            />
+            <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/90 backdrop-blur-sm text-[11px] font-bold text-charcoal">
+              ${item.tag}
+            </span>
+            <span class="absolute bottom-3 right-3 px-3 py-1.5 rounded-full bg-charcoal/85 backdrop-blur-sm text-white text-[11px] font-semibold opacity-95 group-hover:bg-charcoal transition flex items-center gap-1.5">
+              <i class="fa-regular fa-images text-gold"></i>
+              <span>Lihat Galeri</span>
+            </span>
+          </div>
+          <div class="p-4 flex items-center justify-between">
+            <h3 class="font-bold text-sm text-charcoal">${item.title}</h3>
+            <button type="button" onclick="event.stopPropagation(); openPortfolioAlbum('${item.category}')" class="text-xs font-bold text-gold-dark hover:underline">Lihat Contoh &rarr;</button>
+          </div>
+        </div>
+      `).join('');
+
+      document.querySelectorAll('.pf-btn').forEach(btn => {
+        if (btn.dataset.filter === filter) {
+          btn.classList.add('bg-charcoal', 'text-white');
+          btn.classList.remove('bg-stone-100', 'text-slate-600');
+        } else {
+          btn.classList.remove('bg-charcoal', 'text-white');
+          btn.classList.add('bg-stone-100', 'text-slate-600');
+        }
+      });
+    }
+
+    function filterPortfolio(cat) {
+      renderPortfolio(cat);
+    }
+
+    // --- 2. RENDER PORTOFOLIO ---
+    function filterPortfolio(category) {
+      document.querySelectorAll('.pf-btn').forEach(btn => {
+        if (btn.dataset.filter === category) {
+          btn.classList.remove('bg-stone-100', 'text-slate-600');
+          btn.classList.add('bg-charcoal', 'text-white');
+        } else {
+          btn.classList.remove('bg-charcoal', 'text-white');
+          btn.classList.add('bg-stone-100', 'text-slate-600');
+        }
+      });
+
+      const grid = document.getElementById('portfolioGrid');
+      const filtered = category === 'all'
+        ? portfolioItems
+        : portfolioItems.filter(item => item.category === category);
+
+      grid.innerHTML = filtered.map(item => `
+        <div onclick="openPortfolioAlbum('${item.category}')" class="group relative rounded-3xl overflow-hidden bg-stone-200 aspect-[4/3] shadow-sm border border-stone-200/60 cursor-pointer">
+          <img
+            src="${item.img}"
+            onerror="this.src='https://placehold.co/600x450/1E293B/C69C6D?text=${encodeURIComponent(item.title)}'"
+            alt="${item.title}"
+            class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/25 to-transparent flex flex-col justify-between p-5">
+            <div class="flex justify-end">
+              <span class="px-3 py-1 rounded-full bg-white/90 text-charcoal text-[11px] font-bold shadow-sm flex items-center gap-1.5 group-hover:bg-gold group-hover:text-navy transition">
+                <i class="fa-regular fa-images"></i>
+                <span>Lihat Galeri</span>
+              </span>
+            </div>
+            <div>
+              <span class="px-2.5 py-1 rounded-lg bg-gold text-navy text-[10px] font-extrabold uppercase tracking-wider w-fit mb-2 block">
+                ${item.tag}
+              </span>
+              <h3 class="font-serif-title text-lg font-bold text-white">${item.title}</h3>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openPortfolioAlbum(category) {
+      const album = portfolioCategoryAlbums[category];
+      if (!album) return;
+
+      activeAlbumCategory = category;
+      activeModalPackageId = album.packageId;
+      document.getElementById('albumModalTag').textContent = album.tag;
+      document.getElementById('albumModalTitle').textContent = album.title;
+      document.getElementById('albumModalSubtitle').textContent = album.subtitle;
+
+      const albumModalGrid = document.getElementById('albumModalGrid');
+      albumModalGrid.innerHTML = album.photos.map((photo, idx) => `
+        <div onclick="openAlbumPhotoLightbox(${idx})" class="group relative rounded-2xl overflow-hidden bg-stone-200 border border-stone-200/80 shadow-sm aspect-[4/3] min-h-[210px] sm:min-h-[190px] w-full shrink-0 cursor-zoom-in">
+          <img
+            src="${photo.img}"
+            onerror="this.src='https://placehold.co/600x450/1E293B/C69C6D?text=NILAS.ku+${idx + 1}'"
+            alt="${photo.caption}"
+            class="w-full h-full object-cover object-center group-hover:scale-105 transition duration-500"
+          />
+          <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-charcoal/85 text-white text-[10px] font-bold">
+            #${idx + 1}
+          </span>
+          <span class="absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-charcoal/80 text-white flex items-center justify-center text-xs shadow">
+            <i class="fa-solid fa-expand text-gold"></i>
+          </span>
+          <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy/85 via-navy/40 to-transparent p-3">
+            <p class="text-white text-xs font-semibold leading-snug">${photo.caption}</p>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('portfolioAlbumModal').classList.remove('hidden');
+    }
+
+    function closePortfolioAlbumModal() {
+      document.getElementById('portfolioAlbumModal').classList.add('hidden');
+    }
+
+    function bookFromAlbumModal() {
+      closePortfolioAlbumModal();
+      selectPackage(activeModalPackageId);
+      switchTab('booking');
+      showToast('Paket pilihanmu sudah disiapkan di formulir booking!', 'success');
+    }
+
+    // --- 5. PAKET, ADD-ONS & BOOKING REAL-TIME ---
+    function formatRupiah(num) {
+      return 'Rp ' + num.toLocaleString('id-ID');
+    }
+
+    function renderPackages() {
+      const container = document.getElementById('packageList');
+      container.innerHTML = packagesData.map(pkg => {
+        const isSelected = pkg.id === selectedPackageId;
+        return `
+          <div onclick="selectPackage('${pkg.id}')" class="cursor-pointer rounded-2xl p-4 border-2 transition relative flex flex-col justify-between ${isSelected ? 'border-gold bg-gold/5 shadow-sm' : 'border-stone-200 hover:border-stone-300 bg-white'}">
+            ${pkg.popular ? '<span class="absolute -top-2.5 right-3 px-2.5 py-0.5 rounded-full bg-charcoal text-gold text-[10px] font-bold">Terfavorit</span>' : ''}
+            <div>
+              <span class="text-[11px] font-bold text-slate-400 uppercase">${pkg.duration}</span>
+              <h4 class="font-bold text-base text-charcoal mt-0.5">${pkg.name}</h4>
+              <p class="font-serif-title text-xl font-bold text-gold-dark my-2">${formatRupiah(pkg.price)}</p>
+              <ul class="space-y-1.5 text-xs text-slate-600 mt-3">
+                ${pkg.features.map(f => `<li class="flex items-start gap-1.5"><i class="fa-solid fa-check text-emerald-600 mt-0.5"></i><span>${f}</span></li>`).join('')}
+              </ul>
+            </div>
+            <div class="mt-4 pt-3 border-t border-stone-200/70 text-center">
+              <span class="text-xs font-bold ${isSelected ? 'text-charcoal' : 'text-slate-400'}">
+                ${isSelected ? '✓ Paket Terpilih' : 'Klik untuk Memilih'}
+              </span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectPackage(pkgId) {
+      selectedPackageId = pkgId;
+      renderPackages();
+      updateCheckoutSummary();
+    }
+
+    function renderAddons() {
+      const container = document.getElementById('addonList');
+      container.innerHTML = addonsData.map(add => {
+        const checked = selectedAddonIds.includes(add.id);
+        return `
+          <label class="cursor-pointer flex items-center justify-between p-3.5 rounded-2xl border transition ${checked ? 'border-gold bg-gold/10' : 'border-stone-200 hover:bg-ivory'}">
+            <div class="flex items-center gap-3">
+              <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleAddon('${add.id}')" class="w-4 h-4 accent-gold" />
+              <span class="text-xs sm:text-sm font-semibold text-charcoal">${add.name}</span>
+            </div>
+            <span class="text-xs font-bold text-gold-dark">+${formatRupiah(add.price)}</span>
+          </label>
+        `;
+      }).join('');
+    }
+
+    function toggleAddon(addonId) {
+      if (selectedAddonIds.includes(addonId)) {
+        selectedAddonIds = selectedAddonIds.filter(id => id !== addonId);
+      } else {
+        selectedAddonIds.push(addonId);
+      }
+      renderAddons();
+      updateCheckoutSummary();
+    }
+
+    function renderTimeSlots() {
+      const dateVal = document.getElementById('bookingDate').value;
+      const bookedSlotsOnDate = ordersDatabase
+        .filter(o => o.date === dateVal)
+        .map(o => o.slot);
+
+      const container = document.getElementById('timeSlotGrid');
+      container.innerHTML = timeSlotsMaster.map(slot => {
+        const isTaken = bookedSlotsOnDate.includes(slot.label);
+        const isSelected = selectedSlotLabel === slot.label && !isTaken;
+
+        if (isTaken) {
+          return `
+            <div class="p-3.5 rounded-2xl border border-stone-200 bg-stone-100 text-slate-400 flex items-center justify-between cursor-not-allowed">
+              <span class="text-xs font-semibold line-through">${slot.label}</span>
+              <span class="px-2 py-0.5 rounded-lg bg-stone-200 text-slate-500 text-[10px] font-bold">Penuh</span>
+            </div>
+          `;
+        }
+
+        return `
+          <button type="button" onclick="selectTimeSlot('${slot.label}')" class="p-3.5 rounded-2xl border-2 text-left flex items-center justify-between transition ${isSelected ? 'border-gold bg-gold/10 text-charcoal font-bold' : 'border-stone-200 hover:border-stone-300 text-slate-700'}">
+            <span class="text-xs">${slot.label}</span>
+            <span class="px-2 py-0.5 rounded-lg bg-emerald-100 text-emerald-700 text-[10px] font-bold">Tersedia</span>
+          </button>
+        `;
+      }).join('');
+      updateCheckoutSummary();
+    }
+
+    function selectTimeSlot(label) {
+      selectedSlotLabel = label;
+      renderTimeSlots();
+    }
+
+    function selectPaymentMethod(method) {
+      selectedPaymentMethod = method;
+      const qrisBtn = document.getElementById('pay-qris');
+      const vaBtn = document.getElementById('pay-va');
+      if (method === 'QRIS Instan') {
+        qrisBtn.className = 'pay-method-btn p-3 rounded-2xl border-2 border-gold bg-gold/15 text-left transition';
+        vaBtn.className = 'pay-method-btn p-3 rounded-2xl border border-slate-600 bg-slate-800/50 text-left transition';
+      } else {
+        vaBtn.className = 'pay-method-btn p-3 rounded-2xl border-2 border-gold bg-gold/15 text-left transition';
+        qrisBtn.className = 'pay-method-btn p-3 rounded-2xl border border-slate-600 bg-slate-800/50 text-left transition';
+      }
+    }
+
+    function updateCheckoutSummary() {
+      const pkg = packagesData.find(p => p.id === selectedPackageId) || packagesData[0];
+      const addons = addonsData.filter(a => selectedAddonIds.includes(a.id));
+      const addonsTotal = addons.reduce((sum, a) => sum + a.price, 0);
+      const grandTotal = pkg.price + addonsTotal;
+      const dpAmount = Math.round(grandTotal * 0.5);
+
+      const dateVal = document.getElementById('bookingDate').value || '2026-12-12';
+
+      document.getElementById('summaryPkgName').textContent = pkg.name;
+      document.getElementById('summarySchedule').textContent = `${dateVal} • ${selectedSlotLabel || 'Belum dipilih'}`;
+      document.getElementById('summaryAddons').textContent = addons.length > 0 ? addons.map(a => a.name).join(', ') : 'Tidak ada';
+      document.getElementById('summaryTotal').textContent = formatRupiah(grandTotal);
+      document.getElementById('summaryDp').textContent = formatRupiah(dpAmount);
+
+      return { pkg, addons, grandTotal, dpAmount, dateVal };
+    }
+
+    function processBookingCheckout() {
+      const name = document.getElementById('clientName').value.trim();
+      const phone = document.getElementById('clientPhone').value.trim();
+      const location = document.getElementById('bookingLocation').value.trim() || 'Kampus Unila';
+
+      if (!name || !phone) {
+        showToast('Mohon lengkapi Nama Lengkap dan Nomor WhatsApp terlebih dahulu.', 'error');
+        return;
+      }
+
+      if (!selectedSlotLabel) {
+        showToast('Silakan pilih sesi jam yang masih tersedia.', 'error');
+        return;
+      }
+
+      const { pkg, addons, grandTotal, dpAmount, dateVal } = updateCheckoutSummary();
+      const randomNum = Math.floor(200 + Math.random() * 799);
+      const code = `NLS-2026-${randomNum}`;
+
+      pendingOrderDraft = {
+        code,
+        clientName: name,
+        phone,
+        packageName: pkg.name,
+        quota: pkg.editedQuota,
+        date: dateVal,
+        slot: selectedSlotLabel,
+        location,
+        addonsText: addons.length ? addons.map(a => a.name).join(', ') : 'Tanpa Add-on',
+        grandTotal,
+        dpAmount,
+        stage: 1,
+        selectedPhotos: []
+      };
+
+      document.getElementById('modalPayMethodLabel').textContent = `Metode: ${selectedPaymentMethod}`;
+      document.getElementById('modalDpAmount').textContent = formatRupiah(dpAmount);
+      document.getElementById('modalStepPay').classList.remove('hidden');
+      document.getElementById('modalStepSuccess').classList.add('hidden');
+      document.getElementById('paymentModal').classList.remove('hidden');
+    }
+
+    async function confirmSimulatedPayment() {
+      if (!pendingOrderDraft) return;
+
+      ordersDatabase.unshift(pendingOrderDraft);
+      activePortalOrderCode = pendingOrderDraft.code;
+
+      document.getElementById('modalBookingCode').textContent = pendingOrderDraft.code;
+
+      document.getElementById('modalStepPay').classList.add('hidden');
+      document.getElementById('modalStepSuccess').classList.remove('hidden');
+
+      // Tembakkan Notifikasi Nyata / Otomatis ke WhatsApp & Email Admin!
+      await dispatchAdminNotification({
+        type: 'NEW_BOOKING',
+        title: `Booking Baru: ${pendingOrderDraft.clientName}`,
+        code: pendingOrderDraft.code,
+        waMessage: `🔔 *BOOKING BARU MASUK - NILAS.ku*\n\n• *Kode:* ${pendingOrderDraft.code}\n• *Klien:* ${pendingOrderDraft.clientName} (${pendingOrderDraft.phone})\n• *Paket:* ${pendingOrderDraft.packageName} (${pendingOrderDraft.addonsText})\n• *Jadwal:* ${pendingOrderDraft.date} | ${pendingOrderDraft.slot}\n• *Lokasi:* ${pendingOrderDraft.location}\n• *Status:* DP 50% Lunas (${formatRupiah(pendingOrderDraft.dpAmount)}) via ${selectedPaymentMethod}`,
+        emailSubject: `[NILAS.ku] Booking Baru #${pendingOrderDraft.code} - ${pendingOrderDraft.clientName}`,
+        emailHtml: `Halo Admin <b>NILAS.ku</b>,<br><br>Pembayaran DP sebesar <b>${formatRupiah(pendingOrderDraft.dpAmount)}</b> telah terkonfirmasi otomatis.<br><ul><li><b>Kode Booking:</b> ${pendingOrderDraft.code}</li><li><b>Nama Klien:</b> ${pendingOrderDraft.clientName} (${pendingOrderDraft.phone})</li><li><b>Paket:</b> ${pendingOrderDraft.packageName}</li><li><b>Jadwal & Lokasi:</b> ${pendingOrderDraft.date} (${pendingOrderDraft.slot}) di ${pendingOrderDraft.location}</li></ul>Jadwal telah dikunci otomatis agar tidak terjadi double booking.`
+      });
+
+      // Reset slot terpilih agar tidak double booking jika memesan lagi
+      selectedSlotLabel = '';
+      renderTimeSlots();
+      renderPortalOrderSelector();
+      loadPortalOrder(activePortalOrderCode);
+      renderAdminDashboard();
+    }
+
+    function closePaymentModal() {
+      document.getElementById('paymentModal').classList.add('hidden');
+    }
+
+    function goToCreatedPortalOrder() {
+      closePaymentModal();
+      switchTab('portal');
+    }
+
+    function inspectAdminNotifFromModal() {
+      closePaymentModal();
+      switchTab('admin');
+      switchAdminSubtab('logs');
+    }
+
+    // --- 6. PORTAL KLIEN (TRACKER & SMART PHOTO SELECTION) ---
+    function renderPortalOrderSelector() {
+      const select = document.getElementById('portalOrderSelector');
+      select.innerHTML = ordersDatabase.map(o => `
+        <option value="${o.code}" ${o.code === activePortalOrderCode ? 'selected' : ''}>
+          ${o.code} — ${o.clientName} (${o.packageName})
+        </option>
+      `).join('');
+    }
+
+    function switchPortalOrder(code) {
+      activePortalOrderCode = code;
+      loadPortalOrder(code);
+    }
+
+    function loadPortalOrder(code) {
+      const order = ordersDatabase.find(o => o.code === code) || ordersDatabase[0];
+      if (!order) return;
+
+      document.getElementById('portalClientTitle').textContent = `Halo, ${order.clientName}`;
+      document.getElementById('portalBookingMeta').innerHTML = `
+        Kode Booking: <span class="font-bold text-charcoal">${order.code}</span> &bull; Paket ${order.packageName} (Jatah Edit: <span class="font-bold text-gold-dark">${order.quota}</span> Foto)
+      `;
+      document.getElementById('quotaDisplay').textContent = order.quota;
+
+      const stageLabels = [
+        { step: 1, label: 'Jadwal Terkunci', icon: 'fa-calendar-check' },
+        { step: 2, label: 'Sesi Foto Selesai', icon: 'fa-camera' },
+        { step: 3, label: 'Seleksi Foto Klien', icon: 'fa-heart' },
+        { step: 4, label: 'Proses Editing', icon: 'fa-wand-magic-sparkles' },
+        { step: 5, label: 'Siap Diunduh', icon: 'fa-cloud-arrow-down' }
+      ];
+
+      const activeLabelObj = stageLabels.find(s => s.step === order.stage) || stageLabels[0];
+      document.getElementById('trackerStatusBadge').textContent = activeLabelObj.label;
+
+      document.getElementById('orderTrackerSteps').innerHTML = stageLabels.map(s => {
+        const done = s.step <= order.stage;
+        const current = s.step === order.stage;
+        return `
+          <div class="p-3.5 rounded-2xl border ${current ? 'border-gold bg-gold/10' : done ? 'border-emerald-200 bg-emerald-50/60' : 'border-stone-200 bg-ivory'} flex flex-col items-center text-center">
+            <div class="w-9 h-9 rounded-full flex items-center justify-center mb-2 ${done ? 'bg-charcoal text-gold' : 'bg-stone-200 text-slate-400'}">
+              <i class="fa-solid ${s.icon} text-xs"></i>
+            </div>
+            <span class="text-[11px] font-bold ${done ? 'text-charcoal' : 'text-slate-400'}">${s.step}. ${s.label}</span>
+          </div>
+        `;
+      }).join('');
+
+      renderProofingGallery(order);
+    }
+    function renderProofingGallery(order) {
+      const grid = document.getElementById('proofingGalleryGrid');
+      document.getElementById('selectedPhotoCount').textContent = order.selectedPhotos.length;
+
+      const photosList = Array.isArray(order.proofingPhotos)
+        ? order.proofingPhotos
+        : sampleProofingPhotos;
+
+      if (photosList.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full py-12 text-center bg-ivory rounded-2xl border border-dashed border-stone-300">
+            <i class="fa-regular fa-images text-3xl text-slate-400 mb-2"></i>
+            <p class="text-sm font-bold text-charcoal">Belum ada foto yang diunggah untuk pesanan ini</p>
+            <p class="text-xs text-slate-500 mt-1">Tim fotografer NILAS.ku sedang menyiapkan pratinjau foto sesi wisudamu.</p>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = photosList.map(photo => {
+        const isFav = order.selectedPhotos.includes(photo.id);
+        return `
+          <div onclick="togglePhotoSelection('${photo.id}')" class="cursor-pointer group relative rounded-2xl overflow-hidden border-2 transition ${isFav ? 'border-rose-500 shadow-md' : 'border-stone-200 hover:border-gold'}">
+            <div class="aspect-[4/5] bg-stone-200 relative">
+              <img
+                src="${photo.url}"
+                onerror="this.src='https://placehold.co/400x500/1E293B/C69C6D?text=${photo.id}'"
+                alt="${photo.id}"
+                class="w-full h-full object-cover"
+              />
+              <!-- Watermark Preview -->
+              <div class="absolute inset-0 watermark-overlay flex items-center justify-center pointer-events-none">
+                <span class="text-white/35 font-serif-title font-bold text-sm tracking-widest -rotate-12 select-none">NILAS.ku PREVIEW</span>
+              </div>
+
+              <!-- Heart Toggle Button -->
+              <button type="button" class="absolute top-3 right-3 w-9 h-9 rounded-full flex items-center justify-center shadow transition ${isFav ? 'bg-rose-500 text-white scale-110' : 'bg-white/90 text-slate-600 hover:text-rose-500'}">
+                <i class="${isFav ? 'fa-solid' : 'fa-regular'} fa-heart"></i>
+              </button>
+              <button type="button" onclick="event.stopPropagation(); downloadSingleProofingPhoto('${photo.id}', '${photo.url}')" title="Unduh Foto ${photo.id}" class="absolute top-3 left-3 w-9 h-9 rounded-full bg-charcoal/85 hover:bg-navy text-white flex items-center justify-center shadow transition">
+                <i class="fa-solid fa-download text-xs text-gold"></i>
+              </button>
+            </div>
+            <div class="px-3 py-2 bg-white flex items-center justify-between text-xs">
+              <span class="font-bold text-charcoal truncate max-w-[110px]">${photo.id}</span>
+              <span class="font-semibold ${isFav ? 'text-rose-600' : 'text-slate-400'}">${isFav ? 'Dipilih ✓' : 'Pilih'}</span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function togglePhotoSelection(photoId) {
+      const order = ordersDatabase.find(o => o.code === activePortalOrderCode);
+      if (!order) return;
+
+      if (order.selectedPhotos.includes(photoId)) {
+        order.selectedPhotos = order.selectedPhotos.filter(id => id !== photoId);
+      } else {
+        if (order.selectedPhotos.length >= order.quota) {
+          showToast(`Maksimal pilihan sesuai paket Anda adalah ${order.quota} foto.`, 'error');
+          return;
+        }
+        order.selectedPhotos.push(photoId);
+      }
+      renderProofingGallery(order);
+      renderAdminDashboard();
+    }
+
+    async function submitSelectedPhotos() {
+      const order = ordersDatabase.find(o => o.code === activePortalOrderCode);
+      if (!order) return;
+
+      if (order.selectedPhotos.length === 0) {
+        showToast('Pilih minimal 1 foto terlebih dahulu sebelum mengirim ke editor.', 'error');
+        return;
+      }
+
+      order.stage = 4; // Pindah ke Proses Editing
+      loadPortalOrder(order.code);
+      renderAdminDashboard();
+
+      await dispatchAdminNotification({
+        type: 'PROOFING_SUBMITTED',
+        title: `Pilihan Foto Dikirim (${order.clientName})`,
+        code: order.code,
+        waMessage: `🎨 *SELEKSI FOTO SELESAI - NILAS.ku*\n\n• *Kode:* ${order.code}\n• *Klien:* ${order.clientName}\n• *Jumlah Dipilih:* ${order.selectedPhotos.length}/${order.quota} Foto\n• *Daftar File:* ${order.selectedPhotos.join(', ')}\n\nStatus otomatis berubah menjadi *Proses Editing*.`,
+        emailSubject: `[NILAS.ku] Klien Submit Pilihan Foto #${order.code}`,
+        emailHtml: `Halo Tim Editor <b>NILAS.ku</b>,<br><br>Klien <b>${order.clientName}</b> (${order.code}) telah menyelesaikan seleksi <b>${order.selectedPhotos.length} foto</b>:<br><code>${order.selectedPhotos.join(', ')}</code>`
+      });
+
+      showToast('Pilihan foto terkirim! Notifikasi otomatis masuk ke WA & Email Admin.', 'success');
+    }
+
+    async function triggerSingleFileDownload(url, filename) {
+      try {
+        if (url.startsWith('blob:') || url.startsWith('data:')) {
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = filename;
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          return true;
+        }
+        const response = await fetch(url, { mode: 'cors' });
+        const blob = await response.blob();
+        const blobUrl = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = blobUrl;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 3000);
+        return true;
+      } catch (err) {
+        window.open(url, '_blank');
+        return false;
+      }
+    }
+
+    async function downloadSingleProofingPhoto(photoId, url) {
+      const order = ordersDatabase.find(o => o.code === activePortalOrderCode);
+      const prefix = order ? order.code : 'NILASku';
+      showToast(`Mengunduh foto ${photoId}...`, 'success');
+      await triggerSingleFileDownload(url, `${prefix}_${photoId}.jpg`);
+    }
+
+    async function downloadPortalPhotos(mode) {
+      const order = ordersDatabase.find(o => o.code === activePortalOrderCode);
+      if (!order) return;
+
+      const allPhotos = Array.isArray(order.proofingPhotos)
+        ? order.proofingPhotos
+        : sampleProofingPhotos;
+
+      if (allPhotos.length === 0) {
+        showToast('Belum ada foto di galeri untuk diunduh.', 'error');
+        return;
+      }
+
+      let targetPhotos = [];
+      if (mode === 'edited') {
+        targetPhotos = allPhotos.filter(p => order.selectedPhotos.includes(p.id));
+        if (targetPhotos.length === 0) {
+          showToast('Tandai minimal 1 foto favorit (ikon hati) terlebih dahulu untuk mengunduh foto pilihan.', 'error');
+          return;
+        }
+      } else {
+        targetPhotos = allPhotos;
+      }
+
+      showToast(`Menyiapkan unduhan ${targetPhotos.length} file foto (${order.code})...`, 'success');
+
+      for (let i = 0; i < targetPhotos.length; i++) {
+        const photo = targetPhotos[i];
+        const label = mode === 'edited' ? 'EDITED' : 'RAW';
+        await triggerSingleFileDownload(photo.url, `${order.code}_${label}_${photo.id}.jpg`);
+        await new Promise(resolve => setTimeout(resolve, 350));
+      }
+
+      showToast(`${targetPhotos.length} foto berhasil diunduh ke perangkat Anda!`, 'success');
+    }
+
+    // --- 7A. PANEL ADMIN INTERNAL ---
+    function switchAdminSubtab(subName) {
+      document.querySelectorAll('.admin-subpanel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`admin-panel-${subName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.admin-sub-btn').forEach(btn => {
+        btn.classList.remove('bg-charcoal', 'text-white');
+        btn.classList.add('bg-white', 'text-slate-600', 'border', 'border-stone-200');
+      });
+      const activeBtn = document.getElementById(`admin-sub-${subName}`);
+      if (activeBtn) {
+        activeBtn.classList.add('bg-charcoal', 'text-white');
+        activeBtn.classList.remove('bg-white', 'text-slate-600', 'border', 'border-stone-200');
+      }
+    }
+
+    function renderAdminDashboard() {
+      const totalDp = ordersDatabase.reduce((sum, o) => sum + o.dpAmount, 0);
+      document.getElementById('adminStatOrders').textContent = ordersDatabase.length;
+      document.getElementById('adminStatRevenue').textContent = formatRupiah(totalDp);
+      document.getElementById('adminStatNotifSent').textContent = adminNotificationsLog.length;
+
+     const uploadSelect = document.getElementById('adminUploadOrderSelect');
+      if (uploadSelect) {
+        const prevSelected = uploadSelect.value;
+        uploadSelect.innerHTML = ordersDatabase.map(o => `
+          <option value="${o.code}">${o.code} — ${o.clientName} (${o.packageName})</option>
+        `).join('');
+        if (prevSelected && ordersDatabase.some(o => o.code === prevSelected)) {
+          uploadSelect.value = prevSelected;
+        }
+        renderAdminUploadedGalleryPreview();
+      }
+
+      const tbody = document.getElementById('adminOrderTableBody');
+      tbody.innerHTML = ordersDatabase.map(o => `
+        <tr class="hover:bg-ivory/70 transition">
+          <td class="py-4 px-5">
+            <span class="font-bold text-charcoal block">${o.code}</span>
+            <span class="text-xs text-slate-600">${o.clientName}</span>
+            <span class="text-[11px] text-slate-400 block">${o.phone}</span>
+          </td>
+          <td class="py-4 px-5">
+            <span class="font-semibold text-charcoal block">${o.packageName}</span>
+            <span class="text-xs text-slate-500">${o.date} &bull; ${o.slot}</span>
+            <span class="text-[11px] text-gold-dark block">${o.location}</span>
+          </td>
+          <td class="py-4 px-5">
+            <span class="px-2.5 py-1 rounded-xl bg-rose-50 text-rose-700 text-xs font-bold">
+              ${o.selectedPhotos.length} / ${o.quota} Foto
+            </span>
+          </td>
+          <td class="py-4 px-5">
+            <select onchange="adminUpdateOrderStage('${o.code}', this.value)" class="px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs font-semibold text-charcoal">
+              <option value="1" ${o.stage === 1 ? 'selected' : ''}>1. Jadwal Terkunci</option>
+              <option value="2" ${o.stage === 2 ? 'selected' : ''}>2. Sesi Foto Selesai</option>
+              <option value="3" ${o.stage === 3 ? 'selected' : ''}>3. Seleksi Foto Klien</option>
+              <option value="4" ${o.stage === 4 ? 'selected' : ''}>4. Proses Editing</option>
+              <option value="5" ${o.stage === 5 ? 'selected' : ''}>5. Siap Diunduh</option>
+            </select>
+          </td>
+          <td class="py-4 px-5 text-right">
+            <button onclick="openOrderInPortal('${o.code}')" class="px-3 py-1.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-charcoal text-xs font-bold transition">
+              Lihat Portal
+            </button>
+          </td>
+        </tr>
+      `).join('');
+    }
+    function handleAdminPhotoUpload() {
+      const orderCode = document.getElementById('adminUploadOrderSelect').value;
+      const fileInput = document.getElementById('adminPhotoFilesInput');
+      const files = fileInput.files;
+
+      if (!files || files.length === 0) {
+        showToast('Pilih minimal 1 file foto terlebih dahulu dari perangkat Anda.', 'error');
+        return;
+      }
+
+      const order = ordersDatabase.find(o => o.code === orderCode);
+      if (!order) return;
+
+      if (!order.proofingPhotos) {
+        order.proofingPhotos = [...sampleProofingPhotos];
+      }
+
+      Array.from(files).forEach((file, index) => {
+        const objectUrl = URL.createObjectURL(file);
+        const cleanName = file.name.replace(/\.[^/.]+$/, '').toUpperCase() || `IMG_NEW_${index + 1}`;
+        order.proofingPhotos.unshift({
+          id: cleanName,
+          url: objectUrl
+        });
+      });
+
+      if (order.stage < 3) {
+        order.stage = 3;
+      }
+
+      fileInput.value = '';
+      renderAdminDashboard();
+
+      if (activePortalOrderCode === order.code) {
+        loadPortalOrder(order.code);
+      }
+
+      showToast(`${files.length} foto berhasil diunggah ke galeri ${order.clientName} (${order.code})!`, 'success');
+    }
+
+    function renderAdminUploadedGalleryPreview() {
+      const selectEl = document.getElementById('adminUploadOrderSelect');
+      const gridEl = document.getElementById('adminUploadedGalleryGrid');
+      const countEl = document.getElementById('adminUploadedPhotoCount');
+      if (!selectEl || !gridEl) return;
+
+      const order = ordersDatabase.find(o => o.code === selectEl.value);
+      if (!order) return;
+
+      if (!Array.isArray(order.proofingPhotos)) {
+        order.proofingPhotos = [...sampleProofingPhotos];
+      }
+
+      countEl.textContent = `${order.proofingPhotos.length} Foto`;
+
+      if (order.proofingPhotos.length === 0) {
+        gridEl.innerHTML = `<p class="col-span-full text-xs text-slate-400 italic py-3">Galeri klien ini kosong. Silakan unggah foto baru di atas.</p>`;
+        return;
+      }
+
+      gridEl.innerHTML = order.proofingPhotos.map(photo => `
+        <div class="group relative rounded-xl overflow-hidden border border-stone-200 bg-ivory aspect-square">
+          <img
+            src="${photo.url}"
+            onerror="this.src='https://placehold.co/200x200/1E293B/C69C6D?text=${photo.id}'"
+            alt="${photo.id}"
+            class="w-full h-full object-cover"
+          />
+          <button
+            type="button"
+            onclick="adminDeleteClientPhoto('${order.code}', '${photo.id}')"
+            title="Hapus foto ${photo.id}"
+            class="absolute top-1 right-1 w-6 h-6 rounded-full bg-rose-600 hover:bg-rose-700 text-white text-[10px] flex items-center justify-center shadow transition"
+          >
+            <i class="fa-solid fa-trash-can"></i>
+          </button>
+          <span class="absolute bottom-0 inset-x-0 bg-charcoal/80 text-white text-[9px] font-semibold px-1.5 py-0.5 truncate">
+            ${photo.id}
+          </span>
+        </div>
+      `).join('');
+    }
+
+    function adminDeleteClientPhoto(orderCode, photoId) {
+      const order = ordersDatabase.find(o => o.code === orderCode);
+      if (!order) return;
+
+      if (!Array.isArray(order.proofingPhotos)) {
+        order.proofingPhotos = [...sampleProofingPhotos];
+      }
+
+      order.proofingPhotos = order.proofingPhotos.filter(p => p.id !== photoId);
+      order.selectedPhotos = order.selectedPhotos.filter(id => id !== photoId);
+
+      renderAdminDashboard();
+      if (activePortalOrderCode === orderCode) {
+        loadPortalOrder(orderCode);
+      }
+      showToast(`Foto ${photoId} dihapus dari galeri ${order.clientName}.`, 'success');
+    }
+
+    function adminClearAllClientPhotos() {
+      const selectEl = document.getElementById('adminUploadOrderSelect');
+      if (!selectEl) return;
+      const order = ordersDatabase.find(o => o.code === selectEl.value);
+      if (!order) return;
+
+      order.proofingPhotos = [];
+      order.selectedPhotos = [];
+
+      renderAdminDashboard();
+      if (activePortalOrderCode === order.code) {
+        loadPortalOrder(order.code);
+      }
+      showToast(`Seluruh foto galeri milik ${order.clientName} berhasil dikosongkan.`, 'success');
+    }
+
+    function adminUpdateOrderStage(code, newStage) {
+      const order = ordersDatabase.find(o => o.code === code);
+      if (!order) return;
+      order.stage = parseInt(newStage, 10);
+      if (activePortalOrderCode === code) {
+        loadPortalOrder(code);
+      }
+      showToast(`Status ${code} diperbarui ke Tahap ${order.stage}.`, 'success');
+    }
+
+    function openOrderInPortal(code) {
+      activePortalOrderCode = code;
+      renderPortalOrderSelector();
+      loadPortalOrder(code);
+      switchTab('portal');
+    }
+
+    // --- 7B. SISTEM NOTIFIKASI ADMIN (REAL WHATSAPP & EMAIL ENGINE) ---
+    async function dispatchAdminNotification({ type, title, code, waMessage, emailSubject, emailHtml }) {
+      const now = new Date();
+      const timeStr = `Baru saja (${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')} WIB)`;
+      const newId = 'NOTIF-' + Math.floor(100 + Math.random() * 900);
+
+      let waStatusText = '(Siap Kirim Manual)';
+      let emailStatusText = '(Siap Kirim Manual)';
+
+      // 1. REAL WHATSAPP API CALL (FONNTE)
+      if (adminNotifConfig.waEnabled && adminNotifConfig.fonnteToken) {
+        try {
+          const formData = new FormData();
+          formData.append('target', adminNotifConfig.adminWa);
+          formData.append('message', waMessage);
+          formData.append('countryCode', '62');
+
+          const res = await fetch('https://api.fonnte.com/send', {
+            method: 'POST',
+            headers: {
+              'Authorization': adminNotifConfig.fonnteToken
+            },
+            body: formData
+          });
+          const data = await res.json();
+          if (data.status) {
+            waStatusText = '(Terkirim Real ke WA ✓✓)';
+            showToast(`Pesan WhatsApp REAL berhasil masuk ke ${adminNotifConfig.adminWa}!`, 'success');
+          } else {
+            waStatusText = `(Gagal API: ${data.reason || 'Cek Token'})`;
+            showToast(`Fonnte WA Error: ${data.reason || 'Token tidak valid'}`, 'error');
+          }
+        } catch (err) {
+          waStatusText = '(Gagal Koneksi API)';
+          console.error('Fonnte Error:', err);
+        }
+      }
+
+      // 2. REAL EMAIL API CALL (EMAILJS)
+      if (
+        adminNotifConfig.emailEnabled &&
+        adminNotifConfig.emailJsPublicKey &&
+        adminNotifConfig.emailJsServiceId &&
+        adminNotifConfig.emailJsTemplateId &&
+        window.emailjs
+      ) {
+        try {
+          emailjs.init({ publicKey: adminNotifConfig.emailJsPublicKey });
+          await emailjs.send(adminNotifConfig.emailJsServiceId, adminNotifConfig.emailJsTemplateId, {
+            to_email: adminNotifConfig.adminEmail,
+            subject: emailSubject,
+            booking_code: code,
+            title: title,
+            message: waMessage.replace(/\*/g, '')
+          });
+          emailStatusText = '(Terkirim Real ke Inbox ✓)';
+          if (isAdminAuthenticated) {
+            showToast(`Email REAL berhasil dikirim ke ${adminNotifConfig.adminEmail}!`, 'success');
+          }
+        } catch (err) {
+          emailStatusText = '(Gagal Kirim EmailJS)';
+          console.error('EmailJS Error:', err);
+          if (isAdminAuthenticated) {
+            showToast('Gagal mengirim EmailJS. Periksa Service ID / Template ID Anda.', 'error');
+          }
+        }
+      }
+
+      adminNotificationsLog.unshift({
+        id: newId,
+        type,
+        title,
+        code,
+        timestamp: timeStr,
+        unread: true,
+        waMessage,
+        emailSubject,
+        emailHtml
+      });
+
+      selectedLogId = newId;
+      renderNotificationCenter();
+    }
+
+    // Fallback: Buka WhatsApp Web / Aplikasi WA langsung dengan isi pesan terformat
+    function openDirectWhatsApp() {
+      const activeLog = adminNotificationsLog.find(n => n.id === selectedLogId) || adminNotificationsLog[0];
+      if (!activeLog) return;
+      let cleanPhone = adminNotifConfig.adminWa.replace(/[^0-9]/g, '');
+      if (cleanPhone.startsWith('0')) cleanPhone = '62' + cleanPhone.slice(1);
+      const url = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(activeLog.waMessage)}`;
+      window.open(url, '_blank');
+    }
+
+    // Fallback: Buka aplikasi Email default (Gmail / Outlook) dengan subjek & isi otomatis
+    function openDirectMailto() {
+      const activeLog = adminNotificationsLog.find(n => n.id === selectedLogId) || adminNotificationsLog[0];
+      if (!activeLog) return;
+      const plainBody = activeLog.waMessage.replace(/\*/g, '');
+      const url = `mailto:${encodeURIComponent(adminNotifConfig.adminEmail)}?subject=${encodeURIComponent(activeLog.emailSubject)}&body=${encodeURIComponent(plainBody)}`;
+      window.open(url, '_blank');
+    }
+
+    function renderNotificationCenter() {
+      const unreadCount = adminNotificationsLog.filter(n => n.unread).length;
+      const badge = document.getElementById('notifBadgeCount');
+      badge.textContent = unreadCount;
+      badge.classList.toggle('hidden', unreadCount === 0);
+
+      document.getElementById('adminLogCounter').textContent = adminNotificationsLog.length;
+      document.getElementById('adminStatNotifSent').textContent = adminNotificationsLog.length;
+
+      // Render Dropdown Drawer
+      const drawerList = document.getElementById('notifDrawerList');
+      drawerList.innerHTML = adminNotificationsLog.map(item => `
+        <div onclick="selectAndInspectLog('${item.id}')" class="p-3.5 hover:bg-ivory cursor-pointer transition ${item.unread ? 'bg-amber-50/40' : ''}">
+          <div class="flex items-start justify-between gap-2">
+            <span class="text-xs font-bold text-charcoal">${item.title}</span>
+            ${item.unread ? '<span class="w-2 h-2 rounded-full bg-rose-500 mt-1 shrink-0"></span>' : ''}
+          </div>
+          <p class="text-[11px] text-slate-500 mt-0.5">${item.code} &bull; ${item.timestamp}</p>
+          <div class="flex items-center gap-2 mt-1.5 text-[10px] font-bold">
+            <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800"><i class="fa-brands fa-whatsapp"></i> WA Ready</span>
+            <span class="px-2 py-0.5 rounded bg-blue-100 text-blue-800"><i class="fa-solid fa-envelope"></i> Email Ready</span>
+          </div>
+        </div>
+      `).join('');
+
+      // Render Full Log List di Admin
+      const fullLogList = document.getElementById('adminFullLogList');
+      fullLogList.innerHTML = adminNotificationsLog.map(item => {
+        const active = item.id === selectedLogId;
+        return `
+          <div onclick="selectLogPreview('${item.id}')" class="p-4 cursor-pointer transition ${active ? 'bg-gold/15 border-l-4 border-gold' : 'hover:bg-ivory'}">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold text-gold-dark">${item.code}</span>
+              <span class="text-[10px] text-slate-400">${item.timestamp}</span>
+            </div>
+            <p class="text-xs sm:text-sm font-bold text-charcoal mt-0.5">${item.title}</p>
+          </div>
+        `;
+      }).join('');
+
+      // Render Preview Panel
+      const activeLog = adminNotificationsLog.find(n => n.id === selectedLogId) || adminNotificationsLog[0];
+      if (activeLog) {
+        document.getElementById('previewWaTarget').textContent = adminNotifConfig.adminWa;
+        document.getElementById('previewWaBody').textContent = activeLog.waMessage;
+        document.getElementById('previewEmailTarget').textContent = adminNotifConfig.adminEmail;
+        document.getElementById('previewEmailSubject').textContent = activeLog.emailSubject;
+        document.getElementById('previewEmailBody').innerHTML = activeLog.emailHtml;
+      }
+    }
+
+    function toggleNotifDrawer() {
+      const drawer = document.getElementById('notifDrawer');
+      drawer.classList.toggle('hidden');
+    }
+
+    function markAllNotifRead() {
+      adminNotificationsLog.forEach(n => n.unread = false);
+      renderNotificationCenter();
+    }
+
+    function selectLogPreview(logId) {
+      selectedLogId = logId;
+      const item = adminNotificationsLog.find(n => n.id === logId);
+      if (item) item.unread = false;
+      renderNotificationCenter();
+    }
+
+    function selectAndInspectLog(logId) {
+      document.getElementById('notifDrawer').classList.add('hidden');
+      selectLogPreview(logId);
+      switchTab('admin');
+      switchAdminSubtab('logs');
+    }
+
+    function openAdminNotifLogs() {
+      document.getElementById('notifDrawer').classList.add('hidden');
+      switchTab('admin');
+      switchAdminSubtab('logs');
+    }
+
+    function saveAdminNotifSettings() {
+      adminNotifConfig.waEnabled = document.getElementById('cfgWaEnabled').checked;
+      adminNotifConfig.emailEnabled = document.getElementById('cfgEmailEnabled').checked;
+      adminNotifConfig.adminWa = document.getElementById('cfgAdminWa').value.trim() || '6281278901234';
+      adminNotifConfig.fonnteToken = document.getElementById('cfgFonnteToken').value.trim();
+      adminNotifConfig.adminEmail = document.getElementById('cfgAdminEmail').value.trim() || 'admin@nilasku.id';
+      adminNotifConfig.emailJsPublicKey = document.getElementById('cfgEmailJsPublic').value.trim();
+      adminNotifConfig.emailJsServiceId = document.getElementById('cfgEmailJsService').value.trim();
+      adminNotifConfig.emailJsTemplateId = document.getElementById('cfgEmailJsTemplate').value.trim();
+
+      const newPinInput = document.getElementById('cfgNewAdminPin').value.trim();
+      if (newPinInput.length >= 4) {
+        adminNotifConfig.adminPin = newPinInput;
+        document.getElementById('cfgNewAdminPin').value = '';
+      }
+
+      try {
+        localStorage.setItem('nilasku_notif_config', JSON.stringify(adminNotifConfig));
+      } catch (e) {
+        console.warn('Gagal menyimpan ke localStorage:', e);
+      }
+
+      renderNotificationCenter();
+      showToast('Konfigurasi API WhatsApp, Email & PIN Admin berhasil disimpan!', 'success');
+    }
+
+    async function triggerTestNotification(btnEl) {
+      const originalHtml = btnEl ? btnEl.innerHTML : '';
+      if (btnEl) {
+        btnEl.disabled = true;
+        btnEl.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Mengirim Notifikasi...</span>';
+      }
+
+      try {
+        await dispatchAdminNotification({
+          type: 'NEW_BOOKING',
+          title: '[TEST] Simulasi Booking Masuk',
+          code: 'NLS-TEST-999',
+          waMessage: `🎓 *TEST NOTIFIKASI ADMIN - NILAS.ku STUDIO*\n━━━━━━━━━━━━━━━━━━━━━━\n• *Tujuan WA:* ${adminNotifConfig.adminWa}\n• *Tujuan Email:* ${adminNotifConfig.adminEmail}\n• *Status:* Koneksi WhatsApp Gateway & Email siap menerima pesanan wisuda!`,
+          emailSubject: `[NILAS.ku] Test Koneksi Notifikasi Admin Berhasil`,
+          emailHtml: `Halo Admin <b>NILAS.ku</b>,<br><br>Ini adalah pesan uji coba otomatis. Sistem pemberitahuan pemesanan jadwal baru dan seleksi foto klien telah terhubung dengan <b>${adminNotifConfig.adminWa}</b> dan <b>${adminNotifConfig.adminEmail}</b>.`
+        });
+        switchTab('admin');
+        switchAdminSubtab('logs');
+        if (!adminNotifConfig.fonnteToken) {
+          showToast('Log siap! Klik tombol hijau "Buka & Kirim Langsung ke WhatsApp" di bawah untuk mengirim ke WA Anda.', 'success');
+        }
+      } catch (err) {
+        console.error('Error saat test notifikasi:', err);
+        showToast('Terjadi kendala saat mengirim tes. Cek koneksi internet Anda.', 'error');
+      } finally {
+        if (btnEl) {
+          btnEl.disabled = false;
+          btnEl.innerHTML = originalHtml;
+        }
+      }
+    }
+
+    // --- 8. TOAST HELPER ---
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const isError = type === 'error';
+      toast.className = `px-4 py-3 rounded-2xl shadow-xl text-xs sm:text-sm font-semibold flex items-center gap-2.5 border transition transform translate-y-0 ${
+        isError ? 'bg-rose-600 text-white border-rose-700' : 'bg-charcoal text-white border-slate-700'
+      }`;
+      toast.innerHTML = `
+        <i class="fa-solid ${isError ? 'fa-circle-exclamation text-amber-300' : 'fa-circle-check text-gold'}"></i>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.remove();
+      }, 4200);
+    }
+
+    // --- 9. LIGHTBOX FULLSCREEN PHOTO VIEWER ---
+    let lightboxPhotosList = [];
+    let lightboxCurrentIndex = 0;
+
+    function openAlbumPhotoLightbox(startIndex = 0) {
+      const album = portfolioCategoryAlbums[activeAlbumCategory];
+      if (!album || !Array.isArray(album.photos)) return;
+      openPhotoLightbox(album.photos, startIndex);
+    }
+
+    function openPhotoLightbox(photosArray, startIndex = 0) {
+      if (!Array.isArray(photosArray) || photosArray.length === 0) return;
+      lightboxPhotosList = photosArray;
+      lightboxCurrentIndex = startIndex;
+      renderPhotoLightbox();
+      document.getElementById('photoLightboxModal').classList.remove('hidden');
+    }
+
+    function renderPhotoLightbox() {
+      const item = lightboxPhotosList[lightboxCurrentIndex];
+      if (!item) return;
+
+      const imgEl = document.getElementById('lightboxFullImage');
+      imgEl.src = item.img || item.url;
+      document.getElementById('lightboxCounterBadge').textContent = `${lightboxCurrentIndex + 1} / ${lightboxPhotosList.length}`;
+      document.getElementById('lightboxCaptionText').textContent = item.caption || item.id || 'Detail Foto NILAS.ku';
+
+      const showNav = lightboxPhotosList.length > 1;
+      document.getElementById('lightboxPrevBtn').classList.toggle('hidden', !showNav);
+      document.getElementById('lightboxNextBtn').classList.toggle('hidden', !showNav);
+    }
+
+    function navigatePhotoLightbox(step) {
+      if (lightboxPhotosList.length <= 1) return;
+      lightboxCurrentIndex = (lightboxCurrentIndex + step + lightboxPhotosList.length) % lightboxPhotosList.length;
+      renderPhotoLightbox();
+    }
+
+    function closePhotoLightbox() {
+      document.getElementById('photoLightboxModal').classList.add('hidden');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const lb = document.getElementById('photoLightboxModal');
+      if (!lb || lb.classList.contains('hidden')) return;
+      if (e.key === 'Escape') closePhotoLightbox();
+      if (e.key === 'ArrowLeft') navigatePhotoLightbox(-1);
+      if (e.key === 'ArrowRight') navigatePhotoLightbox(1);
+    });
+
+  </script>
+</body>
+</html>
